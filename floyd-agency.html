@@ -1,0 +1,3535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLOYD — The Agency | Multi-Prompt Orchestrator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FLOYD AGENCY — ENTERPRISE DARK THEME
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0e17;
+  --surface: #131a2b;
+  --surface-hover: #1a2340;
+  --surface-raised: #182033;
+  --primary: #3b82f6;
+  --primary-glow: rgba(59, 130, 246, 0.25);
+  --secondary: #8b5cf6;
+  --secondary-glow: rgba(139, 92, 246, 0.2);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: #1e293b;
+  --border-focus: #3b82f6;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-sm: 6px;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* -- Focus Ring -- */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* -- Background Pattern -- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* -- Layout -- */
+.container {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  text-align: center;
+  padding: 64px 0 48px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--success);
+  border-radius: 50%;
+  animation: pulse-dot 2s ease infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.hero h1 .accent { color: var(--primary); }
+.hero h1 .accent-2 { color: var(--secondary); }
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin: 0 auto 36px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  padding: 12px 28px;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #2563eb);
+  color: #fff;
+  box-shadow: 0 2px 12px var(--primary-glow);
+}
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 4px 20px var(--primary-glow);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--success), #059669);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(16, 185, 129, 0.25);
+}
+.btn-success:hover:not(:disabled) {
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--error);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.btn-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.btn-lg { padding: 14px 36px; font-size: 1rem; }
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 36px;
+  padding: 0 8px;
+  overflow-x: auto;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.step-circle {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.progress-step.active .step-circle {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+
+.progress-step.complete .step-circle {
+  border-color: var(--success);
+  background: var(--success);
+  color: #fff;
+}
+
+.step-line {
+  width: 24px;
+  height: 2px;
+  background: var(--border);
+  transition: background var(--transition);
+}
+
+.progress-step.complete .step-line {
+  background: var(--success);
+}
+
+@media (max-width: 600px) {
+  .step-line { width: 12px; }
+  .step-circle { width: 26px; height: 26px; font-size: 0.65rem; }
+}
+
+/* ============================================================
+   WIZARD CARD
+   ============================================================ */
+.wizard-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.wizard-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+@media (max-width: 600px) {
+  .wizard-card { padding: 28px 20px; }
+}
+
+/* -- Step Panels -- */
+.step-panel {
+  display: none;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+.step-panel.active { display: block; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.step-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.step-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.step-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   FORM ELEMENTS
+   ============================================================ */
+.form-group { margin-bottom: 20px; }
+
+.form-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  font-family: var(--font);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+  outline: none;
+}
+
+.form-input.error,
+.form-textarea.error,
+.form-select.error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.form-error {
+  font-size: 0.78rem;
+  color: var(--error);
+  margin-top: 4px;
+  display: none;
+}
+
+.form-error.visible { display: block; }
+
+.form-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* -- Radio Cards -- */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.radio-card:hover { border-color: var(--text-muted); background: var(--surface-hover); }
+
+.radio-card.selected {
+  border-color: var(--primary);
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.radio-card input[type="radio"] {
+  appearance: none;
+  width: 18px; height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.radio-card.selected input[type="radio"] {
+  border-color: var(--primary);
+}
+
+.radio-card.selected input[type="radio"]::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 8px; height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+.radio-card-content { flex: 1; }
+
+.radio-card-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.radio-card-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* -- Checkbox Cards -- */
+.checkbox-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 500px) {
+  .checkbox-group { grid-template-columns: 1fr; }
+}
+
+.checkbox-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 0.88rem;
+}
+
+.checkbox-card:hover { border-color: var(--text-muted); }
+
+.checkbox-card.selected {
+  border-color: var(--primary);
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.checkbox-card input[type="checkbox"] {
+  appearance: none;
+  width: 18px; height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.checkbox-card.selected input[type="checkbox"] {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.checkbox-card.selected input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  top: 1px; left: 4px;
+  width: 5px; height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.wizard-nav-right {
+  display: flex;
+  gap: 10px;
+}
+
+/* ============================================================
+   REVIEW PANEL
+   ============================================================ */
+.review-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.review-table tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.review-table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.review-table td {
+  padding: 12px 14px;
+  vertical-align: top;
+}
+
+.review-table td:first-child {
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  width: 160px;
+}
+
+.review-table td:last-child {
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* ============================================================
+   OUTPUT PANEL
+   ============================================================ */
+.output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.output-panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-height: 600px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.output-panel .section-head {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.output-panel .kv-key {
+  color: var(--success);
+}
+
+.output-panel .kv-val {
+  color: var(--text-primary);
+}
+
+.output-panel .comment {
+  color: var(--text-muted);
+}
+
+/* -- Copy button -- */
+.btn-copy {
+  position: relative;
+}
+
+.btn-copy .copied-toast {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--success);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.btn-copy.show-toast .copied-toast { opacity: 1; }
+
+/* ============================================================
+   SECTIONS VISIBILITY
+   ============================================================ */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ============================================================
+   NOSCRIPT
+   ============================================================ */
+noscript {
+  display: block;
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--warning);
+  font-size: 1.1rem;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.mt-4 { margin-top: 16px; }
+.mt-6 { margin-top: 24px; }
+.text-center { text-align: center; }
+.hidden { display: none !important; }
+
+.prompt-selector { min-width: 300px; margin-bottom: 24px; }
+
+.prompt-drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  min-height: 120px;
+  background: var(--bg);
+  text-align: center;
+  padding: 32px 20px;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.prompt-drop-zone.dragover {
+  border-color: var(--primary);
+  background: rgba(59,130,246,0.05);
+}
+.prompt-drop-zone textarea {
+  width: 100%;
+  min-height: 200px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  resize: vertical;
+}
+
+.analysis-result {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 16px;
+  display: none;
+}
+.analysis-result.active { display: block; }
+
+.gate-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin: 2px;
+}
+.gate-tag.complete {
+  background: rgba(16,185,129,0.15);
+  color: var(--success);
+}
+.gate-tag.missing {
+  background: rgba(239,68,68,0.15);
+  color: var(--error);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-overlay.active { display: flex; }
+
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.gate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+.gate-table th {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--border);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.gate-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.gate-table tr:nth-child(even) { background: rgba(255,255,255,0.015); }
+
+.loader-success {
+  background: rgba(16,185,129,0.1);
+  border: 1px solid var(--success);
+  color: var(--success);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 12px;
+  display: none;
+}
+.loader-success.active { display: block; }
+
+/* -- Template Preview -- */
+.template-preview-box {
+  margin-top: 8px;
+  max-height: 100px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  display: none;
+}
+.template-preview-box.active { display: block; }
+
+/* -- Drag-drop active state -- */
+.paste-drop-active {
+  border-color: var(--primary) !important;
+  background: rgba(59,130,246,0.05) !important;
+}
+
+/* -- Inline modal error -- */
+.modal-error {
+  font-size: 0.82rem;
+  color: var(--error);
+  margin-bottom: 12px;
+  min-height: 0;
+  display: none;
+}
+.modal-error.visible { display: block; }
+
+/* -- Edit link in review -- */
+.review-table tr[onclick] { cursor: pointer; transition: background var(--transition); }
+.review-table tr[onclick]:hover { background: var(--surface-hover); }
+.edit-hint { color: var(--primary); font-size: 0.72rem; opacity: 0.6; margin-left: 8px; }
+</style>
+</head>
+<body>
+
+<noscript>
+  <p>FLOYD Agency requires JavaScript. Please enable JavaScript in your browser settings.</p>
+</noscript>
+
+<div class="container">
+
+  <!-- ======== HERO ======== -->
+  <div id="section-hero" class="section active">
+    <div class="hero">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        FLOYD v2.0 — The Agency | Multi-Prompt Orchestrator
+      </div>
+      <h1><span class="accent">The Agency</span> <span class="accent-2">Orchestrator</span></h1>
+      <p class="hero-sub">
+        Select a prompt template from the dropdown, or paste a complete prompt for instant analysis. The Agency dissects your prompt, identifies gaps, and skips intake for fields already covered.
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-lg" onclick="showTemplateSelector()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Select Template
+        </button>
+        <button class="btn btn-secondary btn-lg" onclick="showPastePrompt()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Paste Prompt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== TEMPLATE SELECTOR ======== -->
+  <div id="section-template-selector" class="section">
+    <div class="wizard-card">
+      <div class="step-label">Template</div>
+      <div class="step-title">Choose a Prompt Template</div>
+      <p class="step-desc">Select from available prompt templates. The Agency will load it into the wizard for refinement or direct output.</p>
+      <div class="form-group">
+        <label class="form-label" for="f-templateSelect">Prompt Template</label>
+        <select id="f-templateSelect" class="form-select prompt-selector">
+          <option value="">Choose a template</option>
+          <!-- Populated dynamically from BUILT_IN_TEMPLATES + localStorage -->
+        </select>
+        <div id="template-preview" class="template-preview-box"></div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="btn btn-primary" onclick="loadTemplate()">Load Template</button>
+        <button class="btn btn-danger" onclick="deleteSelectedTemplate()" id="btn-delete-template">Delete Saved</button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;">
+
+      <div class="step-label">Custom</div>
+      <div class="step-title">Or Create New Template</div>
+      <p class="step-desc">Use the Prompt Loader to add a new template to the dropdown.</p>
+      <button class="btn btn-secondary" onclick="openPromptLoader()">Open Prompt Loader</button>
+
+      <div class="wizard-nav">
+        <button class="btn btn-secondary" onclick="resetAll()">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== PASTE PROMPT ======== -->
+  <div id="section-paste-prompt" class="section">
+    <div class="wizard-card">
+      <div class="step-label">Direct Entry</div>
+      <div class="step-title">Paste Your Prompt</div>
+      <p class="step-desc">Paste a complete prompt below. The Agency will analyze it, identify which of the 10 intake gates are satisfied, extract values for satisfied gates, and skip those steps in the wizard. Only gates with missing information will require human-in-the-loop.</p>
+      <div class="form-group">
+        <label class="form-label" for="f-pastedPrompt">Your Complete Prompt</label>
+        <textarea id="f-pastedPrompt" class="form-textarea" style="min-height:250px; font-family:var(--mono);" placeholder="Paste your complete prompt here..."></textarea>
+        <div class="form-error" id="err-pastedPrompt"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="analyzePastedPrompt()">Analyze Prompt</button>
+        <button class="btn btn-secondary" onclick="resetAll()">Cancel</button>
+      </div>
+      <div id="analysis-result" class="analysis-result">
+        <div class="step-title">Gate Analysis Results</div>
+        <table class="gate-table" id="gate-analysis-table">
+          <thead>
+            <tr>
+              <th>Gate</th>
+              <th>Status</th>
+              <th>Extracted Value</th>
+            </tr>
+          </thead>
+          <tbody id="gate-analysis-tbody"></tbody>
+        </table>
+        <p id="analysis-summary"></p>
+        <div class="btn-row">
+          <button class="btn btn-success" onclick="proceedAfterAnalysis()">Proceed to Wizard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== WIZARD ======== -->
+  <div id="section-wizard" class="section">
+    <div id="progress-bar" class="progress-bar"></div>
+    <div class="wizard-card">
+
+      <!-- STEP 1: Scenario Name -->
+      <div class="step-panel" data-step="1">
+        <div class="step-label">Step 1</div>
+        <div class="step-title">Scenario Name</div>
+        <p class="step-desc">Give this agentic workflow a clear, descriptive name.</p>
+        <div class="form-group">
+          <label class="form-label" for="f-scenarioName">Name</label>
+          <input type="text" id="f-scenarioName" class="form-input" placeholder="e.g. Nightly Code Auditor" maxlength="100" aria-required="true">
+          <div class="form-error" id="err-scenarioName"></div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Objective -->
+      <div class="step-panel" data-step="2">
+        <div class="step-label">Step 2</div>
+        <div class="step-title">Objective</div>
+        <p class="step-desc">What should this agent accomplish? Lead with a verb.</p>
+        <div class="form-group">
+          <label class="form-label" for="f-objective">Objective Statement</label>
+          <textarea id="f-objective" class="form-textarea" placeholder="e.g. Deploy the staging environment every night at 2 AM, run integration tests, and report failures to Slack." aria-required="true"></textarea>
+          <div class="form-hint">Start with an action verb: Deploy, Monitor, Analyze, Migrate, Generate...</div>
+          <div class="form-error" id="err-objective"></div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Environment -->
+      <div class="step-panel" data-step="3">
+        <div class="step-label">Step 3</div>
+        <div class="step-title">Environment</div>
+        <p class="step-desc">Where will this agent run?</p>
+        <div class="form-group">
+          <label class="form-label" for="f-environment">Target Environment</label>
+          <select id="f-environment" class="form-select" aria-required="true">
+            <option value="">Select an environment...</option>
+            <option value="Claude Code (CLI)">Claude Code (CLI)</option>
+            <option value="GitHub Actions">GitHub Actions</option>
+            <option value="Notion Automation">Notion Automation</option>
+            <option value="Slack Bot">Slack Bot</option>
+            <option value="Vercel/Edge Function">Vercel / Edge Function</option>
+            <option value="Docker Container">Docker Container</option>
+            <option value="Custom">Custom (specify below)</option>
+          </select>
+          <div class="form-error" id="err-environment"></div>
+        </div>
+        <div class="form-group" id="env-custom-group" style="display:none;">
+          <label class="form-label" for="f-environmentCustom">Custom Environment</label>
+          <input type="text" id="f-environmentCustom" class="form-input" placeholder="Describe your custom environment...">
+        </div>
+      </div>
+
+      <!-- STEP 4: Autonomy Mode -->
+      <div class="step-panel" data-step="4">
+        <div class="step-label">Step 4</div>
+        <div class="step-title">Autonomy Mode</div>
+        <p class="step-desc">How much independence should this agent have?</p>
+        <div class="radio-group" id="f-autonomyMode">
+          <label class="radio-card" data-value="A">
+            <input type="radio" name="autonomyMode" value="A" aria-label="Mode A: Human-in-the-Loop">
+            <div class="radio-card-content">
+              <div class="radio-card-title">A — Human-in-the-Loop</div>
+              <div class="radio-card-desc">Agent pauses for approval at every significant action. Safest mode. Good for sensitive operations.</div>
+            </div>
+          </label>
+          <label class="radio-card" data-value="B">
+            <input type="radio" name="autonomyMode" value="B" aria-label="Mode B: Semi-Autonomous">
+            <div class="radio-card-content">
+              <div class="radio-card-title">B — Semi-Autonomous</div>
+              <div class="radio-card-desc">Agent executes routine tasks independently but escalates on errors, ambiguity, or high-risk actions. Requires a state store.</div>
+            </div>
+          </label>
+          <label class="radio-card" data-value="C">
+            <input type="radio" name="autonomyMode" value="C" aria-label="Mode C: Fully Autonomous">
+            <div class="radio-card-content">
+              <div class="radio-card-title">C — Fully Autonomous</div>
+              <div class="radio-card-desc">Agent runs end-to-end without human intervention. Heartbeat, rollback, and safety hooks are mandatory. Requires a state store.</div>
+            </div>
+          </label>
+        </div>
+        <div class="form-error" id="err-autonomyMode"></div>
+      </div>
+
+      <!-- STEP 5: Risk Level -->
+      <div class="step-panel" data-step="5">
+        <div class="step-label">Step 5</div>
+        <div class="step-title">Risk Level</div>
+        <p class="step-desc">What's the blast radius if this agent does something wrong?</p>
+        <div class="radio-group" id="f-riskLevel">
+          <label class="radio-card" data-value="Low">
+            <input type="radio" name="riskLevel" value="Low" aria-label="Low Risk">
+            <div class="radio-card-content">
+              <div class="radio-card-title">Low</div>
+              <div class="radio-card-desc">Read-only operations, local file generation, analysis. Mistakes are easily reversible.</div>
+            </div>
+          </label>
+          <label class="radio-card" data-value="Medium">
+            <input type="radio" name="riskLevel" value="Medium" aria-label="Medium Risk">
+            <div class="radio-card-content">
+              <div class="radio-card-title">Medium</div>
+              <div class="radio-card-desc">Writes to non-production systems, sends notifications, modifies staging data. Some cleanup may be needed.</div>
+            </div>
+          </label>
+          <label class="radio-card" data-value="High">
+            <input type="radio" name="riskLevel" value="High" aria-label="High Risk">
+            <div class="radio-card-content">
+              <div class="radio-card-title">High</div>
+              <div class="radio-card-desc">Production writes, financial transactions, external API mutations, irreversible actions. Safety hooks are mandatory.</div>
+            </div>
+          </label>
+        </div>
+        <div class="form-error" id="err-riskLevel"></div>
+      </div>
+
+      <!-- STEP 6: Tools -->
+      <div class="step-panel" data-step="6">
+        <div class="step-label">Step 6</div>
+        <div class="step-title">Available Tools</div>
+        <p class="step-desc">Which tools/capabilities should this agent have access to? Select all that apply.</p>
+        <div class="checkbox-group" id="f-tools">
+          <label class="checkbox-card" data-value="Read Files"><input type="checkbox" value="Read Files"> Read Files</label>
+          <label class="checkbox-card" data-value="Write Files"><input type="checkbox" value="Write Files"> Write Files</label>
+          <label class="checkbox-card" data-value="Execute Shell"><input type="checkbox" value="Execute Shell"> Execute Shell</label>
+          <label class="checkbox-card" data-value="Git Operations"><input type="checkbox" value="Git Operations"> Git Operations</label>
+          <label class="checkbox-card" data-value="HTTP Requests"><input type="checkbox" value="HTTP Requests"> HTTP Requests</label>
+          <label class="checkbox-card" data-value="Database Access"><input type="checkbox" value="Database Access"> Database Access</label>
+          <label class="checkbox-card" data-value="Send Notifications"><input type="checkbox" value="Send Notifications"> Send Notifications</label>
+          <label class="checkbox-card" data-value="Browser Automation"><input type="checkbox" value="Browser Automation"> Browser Automation</label>
+        </div>
+        <div class="form-group mt-4">
+          <label class="form-label" for="f-toolsCustom">Additional Tools (optional)</label>
+          <input type="text" id="f-toolsCustom" class="form-input" placeholder="e.g. Stripe API, Notion API, custom MCP server...">
+        </div>
+        <div class="form-error" id="err-tools"></div>
+      </div>
+
+      <!-- STEP 7: Inputs -->
+      <div class="step-panel" data-step="7">
+        <div class="step-label">Step 7</div>
+        <div class="step-title">Inputs</div>
+        <p class="step-desc">What data, files, or context does this agent receive when it starts?</p>
+        <div class="form-group">
+          <label class="form-label" for="f-inputs">Input Description</label>
+          <textarea id="f-inputs" class="form-textarea" placeholder="e.g. A git repository URL, a list of target files in JSON format, and an API key stored in .env" aria-required="true"></textarea>
+          <div class="form-error" id="err-inputs"></div>
+        </div>
+      </div>
+
+      <!-- STEP 8: Outputs -->
+      <div class="step-panel" data-step="8">
+        <div class="step-label">Step 8</div>
+        <div class="step-title">Expected Outputs</div>
+        <p class="step-desc">What must this agent produce when it's done?</p>
+        <div class="form-group">
+          <label class="form-label" for="f-outputs">Output Description</label>
+          <textarea id="f-outputs" class="form-textarea" placeholder="e.g. A markdown report saved to ./reports/audit-YYYY-MM-DD.md, a Slack message with summary, and updated status in the state store." aria-required="true"></textarea>
+          <div class="form-error" id="err-outputs"></div>
+        </div>
+      </div>
+
+      <!-- STEP 9: Hard Stops -->
+      <div class="step-panel" data-step="9">
+        <div class="step-label">Step 9</div>
+        <div class="step-title">Hard Stops</div>
+        <p class="step-desc">Under what conditions must this agent immediately halt execution?</p>
+        <div class="form-group">
+          <label class="form-label" for="f-hardStops">Hard Stop Conditions</label>
+          <textarea id="f-hardStops" class="form-textarea" placeholder="e.g. If token budget exceeds $5, if any test fails with exit code > 1, if the target branch has uncommitted changes." aria-required="true"></textarea>
+          <div class="form-hint">These become verbatim STOP conditions in the generated prompt.</div>
+          <div class="form-error" id="err-hardStops"></div>
+        </div>
+      </div>
+
+      <!-- STEP 10: Success Checks -->
+      <div class="step-panel" data-step="10">
+        <div class="step-label">Step 10</div>
+        <div class="step-title">Success Checks</div>
+        <p class="step-desc">How does the agent verify it completed its mission successfully?</p>
+        <div class="form-group">
+          <label class="form-label" for="f-successChecks">Verification Criteria</label>
+          <textarea id="f-successChecks" class="form-textarea" placeholder="e.g. All tests pass (exit code 0), report file exists and is >100 bytes, Slack message was sent (HTTP 200), state store shows status=COMPLETE." aria-required="true"></textarea>
+          <div class="form-error" id="err-successChecks"></div>
+        </div>
+      </div>
+
+      <!-- STEP 11: Heartbeat / State Store (conditional) -->
+      <div class="step-panel" data-step="11">
+        <div class="step-label">Step 11 — Autonomous Mode</div>
+        <div class="step-title">Heartbeat & State Store</div>
+        <p class="step-desc">Autonomous agents need persistent state outside the LLM. Where should checkpoints be stored?</p>
+        <div class="form-group">
+          <label class="form-label" for="f-heartbeatStore">State Store Type</label>
+          <select id="f-heartbeatStore" class="form-select" aria-required="true">
+            <option value="">Select a state store...</option>
+            <option value="JSON File (local)">JSON File (local filesystem)</option>
+            <option value="SQLite Database">SQLite Database</option>
+            <option value="Redis">Redis</option>
+            <option value="Notion Database">Notion Database</option>
+            <option value="Supabase/Postgres">Supabase / Postgres</option>
+            <option value="Custom">Custom (specify below)</option>
+          </select>
+          <div class="form-error" id="err-heartbeatStore"></div>
+        </div>
+        <div class="form-group" id="hb-custom-group" style="display:none;">
+          <label class="form-label" for="f-heartbeatCustom">Custom State Store</label>
+          <input type="text" id="f-heartbeatCustom" class="form-input" placeholder="Describe your state store...">
+        </div>
+        <div class="form-hint mt-4">The heartbeat logic will be: <strong>Check State → Analyze Delta → Execute Next Step → Update Checkpoint</strong></div>
+      </div>
+
+      <!-- STEP 12: Hooks (conditional) -->
+      <div class="step-panel" data-step="12">
+        <div class="step-label">Step 12 — Safety & Hooks</div>
+        <div class="step-title">Hook Configuration</div>
+        <p class="step-desc">Select the safety mechanisms for this agent. High-risk or autonomous agents require at least one hook.</p>
+        <div class="checkbox-group" id="f-hooks">
+          <label class="checkbox-card" data-value="Ralph-Wiggams Hook">
+            <input type="checkbox" value="Ralph-Wiggams Hook">
+            <span>Ralph-Wiggams Hook</span>
+          </label>
+          <label class="checkbox-card" data-value="Budget Hook">
+            <input type="checkbox" value="Budget Hook">
+            <span>Budget Hook</span>
+          </label>
+          <label class="checkbox-card" data-value="Safety Hook (HIL Diff)">
+            <input type="checkbox" value="Safety Hook (HIL Diff)">
+            <span>Safety Hook (HIL Diff)</span>
+          </label>
+          <label class="checkbox-card" data-value="Escalation Hook">
+            <input type="checkbox" value="Escalation Hook">
+            <span>Escalation Hook</span>
+          </label>
+        </div>
+        <div class="form-group mt-4">
+          <label class="form-label" for="f-hooksCustom">Custom Hooks (optional)</label>
+          <input type="text" id="f-hooksCustom" class="form-input" placeholder="e.g. Slack alert on error, PagerDuty escalation...">
+        </div>
+        <div class="form-error" id="err-hooks"></div>
+        <div class="form-hint mt-4">
+          <strong>Ralph-Wiggams:</strong> Periodic "Am I in a loop?" self-check&ensp;|&ensp;
+          <strong>Budget:</strong> Hard token/cost limit&ensp;|&ensp;
+          <strong>Safety:</strong> Diff review before apply&ensp;|&ensp;
+          <strong>Escalation:</strong> Alert human on repeated failure
+        </div>
+      </div>
+
+      <!-- NAVIGATION -->
+      <div class="wizard-nav">
+        <button class="btn btn-secondary" id="btn-back" onclick="wizardBack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back
+        </button>
+        <div class="wizard-nav-right">
+          <button class="btn btn-primary" id="btn-next" onclick="wizardNext()">
+            Next
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== REVIEW ======== -->
+  <div id="section-review" class="section">
+    <div class="wizard-card">
+      <div class="step-label">Review</div>
+      <div class="step-title">Intake Summary</div>
+      <p class="step-desc">Verify your answers below. Click "Edit" to change any field, or "Generate Anvil" to produce your prompt.</p>
+      <table class="review-table" id="review-table-body">
+      </table>
+      <div class="wizard-nav">
+        <button class="btn btn-secondary" onclick="editFromReview()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit Answers
+        </button>
+        <div class="wizard-nav-right">
+          <button class="btn btn-success btn-lg" onclick="generatePrompt()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Generate Anvil
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== OUTPUT ======== -->
+  <div id="section-output" class="section">
+    <div class="wizard-card">
+      <div class="output-header">
+        <div>
+          <div class="step-label">Output</div>
+          <div class="step-title">Your Agentic Workflow Prompt</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-copy" id="btn-copy" onclick="copyToClipboard()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+            <span class="copied-toast">Copied!</span>
+          </button>
+          <button class="btn btn-secondary" onclick="downloadOutput()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download .md
+          </button>
+          <button class="btn btn-secondary" onclick="saveOutputAsTemplate()">
+            Save as Template
+          </button>
+        </div>
+      </div>
+      <div class="output-panel" id="output-content"></div>
+      <div class="wizard-nav" style="margin-top:24px;">
+        <button class="btn btn-secondary" onclick="editFromReview()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit & Regenerate
+        </button>
+        <button class="btn btn-danger" onclick="resetAll()">
+          Start Over
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======== PROMPT LOADER MODAL ======== -->
+<div id="modal-prompt-loader" class="modal-overlay">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <div class="step-title">Prompt Loader</div>
+      <button class="btn btn-secondary" onclick="closePromptLoader()">&#10005;</button>
+    </div>
+    <p class="step-desc">Add a new prompt template to The Agency dropdown. This template will be persisted in localStorage and available for selection.</p>
+    <div class="form-group">
+      <label class="form-label" for="f-loaderName">Template Name</label>
+      <input type="text" id="f-loaderName" class="form-input" placeholder="e.g. Code Review Agent">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="f-loaderId">Template ID</label>
+      <input type="text" id="f-loaderId" class="form-input" placeholder="e.g. code-review-agent (lowercase, hyphens only)">
+      <div class="form-hint">Lowercase letters, numbers, and hyphens only. Used as the option value.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="f-loaderDesc">Template Description</label>
+      <input type="text" id="f-loaderDesc" class="form-input" placeholder="e.g. Generates deterministic prompts for code review workflows">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="f-loaderContent">Template Content</label>
+      <textarea id="f-loaderContent" class="form-textarea" style="min-height:200px; font-family:var(--mono);" placeholder="Paste the full prompt template here..."></textarea>
+    </div>
+    <div class="modal-error" id="err-promptLoader"></div>
+    <div class="loader-success" id="loader-success">Template added to Agency dropdown.</div>
+    <div class="wizard-nav">
+      <button class="btn btn-secondary" onclick="closePromptLoader()">Cancel</button>
+      <button class="btn btn-primary" onclick="savePromptLoader()">Add to Agency</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   FLOYD AGENCY — APPLICATION LOGIC
+   ============================================================ */
+
+// -- State --
+const INITIAL_STATE = {
+  scenarioName: '',
+  objective: '',
+  environment: '',
+  environmentCustom: '',
+  autonomyMode: '',
+  riskLevel: '',
+  tools: [],
+  toolsCustom: '',
+  inputs: '',
+  outputs: '',
+  hardStops: '',
+  successChecks: '',
+  heartbeatStore: '',
+  heartbeatCustom: '',
+  hooks: [],
+  hooksCustom: '',
+  originalPrompt: '',
+};
+
+// -- Built-in Prompt Templates --
+const BUILT_IN_TEMPLATES = [
+  // ─────────────────────────────────────────────────────────────
+  //  SOLO DEVELOPER BUSINESS TEMPLATES  (1–10)
+  // ─────────────────────────────────────────────────────────────
+  {
+    id: 'solo-lead-qualifier',
+    name: 'Solo Lead Qualifier',
+    description: 'Automated lead scoring, research, and outreach drafting',
+    content: `# ROLE: Solo Lead Qualifier — Automated Sales Intelligence Agent
+
+## OBJECTIVE: Qualify inbound leads by researching company fit, scoring engagement signals, and drafting personalized outreach sequences so the solo developer can focus on high-value conversations.
+
+## TOOLS:
+- Read Files
+- HTTP Requests
+- Send Notifications
+- Database Access
+
+## INPUT:
+- CSV or JSON file of recent leads (name, company, email, source, timestamp)
+- Company website URLs
+- Optional: CRM export or Notion database of existing customers
+
+## OUTPUT:
+- Scored lead list (1–100) exported as CSV with columns: name, score, signals, tier
+- Personalized cold email drafts for Tier 1 leads
+- Research summary per lead (company size, tech stack, funding, recent news)
+
+## HARD STOPS:
+- NEVER send emails directly. All drafts MUST be staged for human review.
+- HALT if lead data contains personal data beyond professional contact info (GDPR boundary).
+- Do not fabricate company information. Only use verified sources.
+
+## SUCCESS CHECKS:
+- All leads scored with at least 3 data points per score
+- Tier 1 leads have complete outreach drafts ready for review
+- Zero fabricated data points in research summaries
+
+---
+
+**Autonomy Mode:** B — Semi-Autonomous (draft for review, never send)
+**Risk Level:** Medium risk (external data access, no irreversible actions)
+**Environment:** Local`
+  },
+  {
+    id: 'solo-content-pipeline',
+    name: 'Content Marketing Pipeline',
+    description: 'Blog posts, social threads, and newsletter from one topic seed',
+    content: `# ROLE: Content Marketing Pipeline Agent — Solo Developer Edition
+
+## OBJECTIVE: Transform a single topic idea into a full content marketing package: long-form blog post, 5 social media posts, and a newsletter section, all optimized for the solo developer's target audience.
+
+## TOOLS:
+- HTTP Requests
+- Write Files
+- Read Files
+
+## INPUT:
+- Topic seed (1–2 sentences describing the content theme)
+- Target audience description (optional, defaults to indie developers / technical founders)
+- Brand voice notes or previous content examples (optional)
+
+## OUTPUT:
+- Blog post draft (1,200–1,800 words) with H2/H3 structure, code examples where relevant, and SEO meta description
+- 5 social media posts (Twitter/X thread format, each ≤280 chars)
+- Newsletter section (150–250 words) with subject line options
+
+## HARD STOPS:
+- MUST NOT publish or schedule anything. All output is draft-only.
+- NEVER use clickbait titles. Titles must accurately reflect content.
+- Do not include affiliate links or sponsored content unless explicitly requested.
+
+## SUCCESS CHECKS:
+- Blog post contains at least 3 substantive sections with actionable advice
+- Social posts are standalone-readable (no "read the thread" dependency)
+- Newsletter section has 2 subject line options and fits ≤250 words
+
+---
+
+**Autonomy Mode:** B — Semi-Autonomous (generate drafts, human reviews before publishing)
+**Risk Level:** Low risk (content generation only, read-only operations)
+**Environment:** Local`
+  },
+  {
+    id: 'solo-crm-hygiene',
+    name: 'CRM Data Hygiene Agent',
+    description: 'Clean, deduplicate, and enrich CRM contact records',
+    content: `# ROLE: CRM Data Hygiene Agent — Contact Database Steward
+
+## OBJECTIVE: Audit the CRM database to identify and resolve duplicate records, fill missing fields, flag stale contacts, and produce a cleanliness report with actionable fixes.
+
+## TOOLS:
+- Read Files
+- Write Files
+- Database Access
+- HTTP Requests
+
+## INPUT:
+- CRM export (CSV or JSON) containing all contact/company records
+- Optional: enrichment API credentials for company data lookup
+- Deduplication rules document (optional, defaults to email+name fuzzy matching)
+
+## OUTPUT:
+- Cleaned CRM file with duplicates merged, missing fields populated
+- Hygiene report: total records, duplicates found, fields filled, stale contacts flagged
+- Merge log documenting which records were combined and why
+
+## HARD STOPS:
+- NEVER delete records. Flag duplicates for merge review instead of auto-merging.
+- HALT if more than 20% of records appear to have structural data corruption.
+- Do not modify fields that contain payment or billing information.
+
+## SUCCESS CHECKS:
+- Duplicate rate reduced by ≥90% from original
+- All mandatory fields (name, email, company) populated for active records
+- Merge log accounts for every combined record pair
+
+---
+
+**Autonomy Mode:** A — Human-in-the-Loop (merges require approval)
+**Risk Level:** Medium risk (modifies business data, reversible via merge log)
+**Environment:** Local`
+  },
+  {
+    id: 'solo-product-launch',
+    name: 'Product Launch Choreographer',
+    description: 'Orchestrate launch checklist, comms, and go-to-market timeline',
+    content: `# ROLE: Product Launch Choreographer — Solo Developer Launch Operations
+
+## OBJECTIVE: Generate a complete product launch plan covering marketing assets, announcement cadence, analytics setup, and stakeholder notifications for a solo developer shipping a new feature or product.
+
+## TOOLS:
+- Write Files
+- Read Files
+- Send Notifications
+- HTTP Requests
+
+## INPUT:
+- Product name and description
+- Launch date and target audience
+- List of existing channels (Twitter, newsletter, Product Hunt, etc.)
+- Feature changelog or release notes draft
+
+## OUTPUT:
+- Launch timeline (T-14 to T+7) with daily action items
+- Announcement copy for each channel (Twitter thread, newsletter, Product Hunt tagline, email blast)
+- Analytics checklist (UTM parameters, event tracking, conversion goals)
+- Stakeholder notification templates (investors, beta users, existing customers)
+
+## HARD STOPS:
+- MUST NOT auto-publish or auto-schedule any announcement.
+- HALT if launch date is less than 48 hours away without a pre-launch checklist.
+- Do not share unreleased pricing or feature details outside approved channels.
+
+## SUCCESS CHECKS:
+- Timeline covers T-14 through T+7 with no gaps
+- Every channel has draft copy ready for human review
+- Analytics checklist includes UTM strategy and at least 3 conversion events
+
+---
+
+**Autonomy Mode:** B — Semi-Autonomous (plan generation, human approves all comms)
+**Risk Level:** Low risk (planning and drafting, no system modifications)
+**Environment:** Local`
+  },
+  {
+    id: 'solo-customer-onboarding',
+    name: 'Customer Onboarding Automator',
+    description: 'Generate onboarding sequences, checklists, and welcome flows',
+    content: `# ROLE: Customer Onboarding Automator — First-Experience Designer
+
+## OBJECTIVE: Design and generate a complete customer onboarding experience: welcome email sequence, in-app setup checklist, milestone tracking, and churn-risk early-warning triggers.
+
+## TOOLS:
+- Write Files
+- Read Files
+- Database Access
+- Send Notifications
+
+## INPUT:
+- Product overview and key features list
+- Target user persona (technical level, use case)
+- Current onboarding pain points or drop-off data (optional)
+- Brand voice guide (optional)
+
+## OUTPUT:
+- 5-email onboarding sequence (welcome → activation → aha moment → habit → expansion)
+- In-app setup checklist with step descriptions and estimated completion time
+- Milestone definitions with success criteria for each onboarding stage
+- Churn-risk signals list with recommended intervention actions
+
+## HARD STOPS:
+- NEVER send emails without human approval. All sequences are drafts.
+- HALT if onboarding requires access to customer personal data beyond email/name.
+- Do not hardcode API keys or credentials in generated templates.
+
+## SUCCESS CHECKS:
+- Email sequence covers complete journey from signup to first value moment
+- Setup checklist has ≤7 steps with clear completion criteria per step
+- Churn signals include at least 3 actionable intervention recommendations
+
+---
+
+**Autonomy Mode:** A — Human-in-the-Loop (all customer-facing content requires approval)
+**Risk Level:** Low risk (content generation, no direct customer contact)
+**Environment:** Local`
+  },
+  {
+    id: 'solo-competitive-intel',
+    name: 'Competitive Intelligence Monitor',
+    description: 'Track competitors, summarize changes, and flag threats',
+    content: `# ROLE: Competitive Intelligence Monitor — Market Awareness Agent
+
+## OBJECTIVE: Continuously monitor competitor products, pricing, and positioning changes, producing weekly intelligence briefs with threat assessments and strategic implications for the solo developer's product.
+
+## TOOLS:
+- HTTP Requests
+- Read Files
+- Write Files
+
+## INPUT:
+- List of 5–10 competitor product URLs or company names
+- Key comparison dimensions (pricing, features, target market, tech stack)
+- Monitoring frequency (default: weekly)
+- Previous intelligence briefs (optional, for delta analysis)
+
+## OUTPUT:
+- Weekly competitive brief: changes detected per competitor with screenshots/quotes
+- Threat matrix: each competitor rated on feature overlap, pricing pressure, market momentum
+- Strategic recommendations: 3–5 actionable responses to competitive moves
+- Change log: timestamped record of all detected changes for historical tracking
+
+## HARD STOPS:
+- NEVER access competitor systems behind authentication. Public sources only.
+- MUST NOT use scraped data for any purpose beyond internal intelligence.
+- HALT if a competitor appears to have copied proprietary features — flag for legal review.
+- Do not fabricate competitive data. If a source is unavailable, mark as "no data."
+
+## SUCCESS CHECKS:
+- Brief covers all listed competitors with at least one data point each
+- Threat matrix uses consistent scoring criteria across all competitors
+- Recommendations are actionable and specific to the solo developer's product context
+
+---
+
+**Autonomy Mode:** B — Semi-Autonomous (gather data autonomously, brief requires review)
+**Risk Level:** Low risk (read-only external research, no system access)
+**Environment:** Local`
+  },
+  {
+    id: 'solo-weekly-review',
+    name: 'Weekly Business Review Generator',
+    description: 'Compile metrics, wins, blockers, and priorities into a review doc',
+    content: `# ROLE: Weekly Business Review Generator — Solo Founder Operations
+
+## OBJECTIVE: Aggregate the week's business data into a structured weekly review covering revenue metrics, customer activity, development progress, and next-week priorities for the solo developer.
+
+## TOOLS:
+- Read Files
+- Write Files
+- Database Access
+- HTTP Requests
+
+## INPUT:
+- Revenue/payment data source (Stripe export, CSV, or API)
+- Customer support ticket summaries (optional)
+- GitHub/GitLab activity or changelog (optional)
+- Previous week's review (optional, for continuity)
+- Key metrics definitions and targets (optional)
+
+## OUTPUT:
+- Executive summary (3–5 sentences: the week's story)
+- Metrics dashboard text: MRR, churn rate, new signups, active users, support tickets
+- Wins section: shipped features, positive feedback, milestones hit
+- Blockers section: open issues, delayed items, at-risk goals
+- Next week priorities: ranked list of top 5 priorities with owner and deadline
+
+## HARD STOPS:
+- MUST NOT share financial data externally. Review is internal-only by default.
+- HALT if revenue data shows >20% unexplained variance from projections.
+- Do not estimate metrics — only use actual data or clearly label as "estimated."
+
+## SUCCESS CHECKS:
+- All key metrics present with week-over-week comparison
+- Priorities are specific, time-bound, and limited to top 5
+- Blockers include at least one proposed resolution per item
+
+---
+
+**Autonomy Mode:** A — Human-in-the-Loop (review before sharing with stakeholders)
+**Risk Level:** Low risk (aggregation and reporting, read-only data access)
+**Environment:** Local`
+  },
+  {
+    id: 'solo-invoice-tracker',
+    name: 'Invoice and Payment Tracker',
+    description: 'Track invoices, flag overdue payments, and generate summaries',
+    content: `# ROLE: Invoice and Payment Tracker — Cash Flow Guardian
+
+## OBJECTIVE: Maintain an invoice ledger, flag overdue payments, calculate aging summaries, and produce monthly cash flow reports for the solo developer's freelance or SaaS business.
+
+## TOOLS:
+- Read Files
+- Write Files
+- Database Access
+- Send Notifications
+
+## INPUT:
+- Invoice records (CSV, JSON, or structured text): client, amount, date issued, due date, status
+- Payment history log (optional)
+- Tax rate and currency (optional, defaults to USD)
+
+## OUTPUT:
+- Current accounts receivable summary: total outstanding, aging buckets (0–30, 31–60, 61–90, 90+)
+- Overdue invoice alert list with recommended follow-up actions
+- Monthly cash flow statement: income received, outstanding, projected
+- Client payment history: average payment time per client, reliability score
+
+## HARD STOPS:
+- NEVER send payment reminders to clients automatically. All outreach drafts require approval.
+- HALT if invoice total exceeds $50,000 in a single month without explicit confirmation.
+- Do not modify original invoice data. All calculations reference source records.
+
+## SUCCESS CHECKS:
+- Aging buckets sum to total outstanding amount exactly
+- Every overdue invoice has a follow-up recommendation with suggested timing
+- Client reliability scores are calculated from actual payment history data
+
+---
+
+**Autonomy Mode:** A — Human-in-the-Loop (payment outreach requires explicit approval)
+**Risk Level:** Medium risk (financial data processing, no irreversible writes)
+**Environment:** Local`
+  },
+  {
+    id: 'solo-social-proof-collector',
+    name: 'Social Proof Collector',
+    description: 'Curate testimonials, draft review requests, and build case studies',
+    content: `# ROLE: Social Proof Collector — Reputation Builder Agent
+
+## OBJECTIVE: Systematically collect, organize, and leverage customer testimonials, reviews, and success stories to build a social proof library for marketing and sales materials.
+
+## TOOLS:
+- Read Files
+- Write Files
+- Send Notifications
+- HTTP Requests
+
+## INPUT:
+- Customer feedback sources (support tickets, survey responses, email threads, review sites)
+- Customer list with permission status for testimonial usage
+- Product metrics or results data (optional, for quantitative case studies)
+- Brand voice guide (optional)
+
+## OUTPUT:
+- Categorized testimonial library: by use case, industry, customer type, sentiment
+- Draft testimonial request emails for 10 target customers (personalized, not template blasts)
+- 2 case study outlines with interview question templates
+- Social proof usage guide: which testimonials fit which marketing channel
+
+## HARD STOPS:
+- NEVER use customer quotes without documented permission. Flag unverified testimonials.
+- MUST NOT fabricate or embellish testimonials. Exact wording only.
+- HALT if any testimonial contains negative sentiment — route to support, not marketing.
+
+## SUCCESS CHECKS:
+- Testimonial library organized by ≥3 categories
+- Request emails are personalized with specific product usage context per customer
+- Case study outlines include measurable outcomes and interview questions
+
+---
+
+**Autonomy Mode:** A — Human-in-the-Loop (all customer outreach requires approval)
+**Risk Level:** Low risk (content organization and draft generation)
+**Environment:** Local`
+  },
+  {
+    id: 'solo-productivity-planner',
+    name: 'Solo Productivity Planner',
+    description: 'Task triage, calendar blocking, and weekly life-planning assistant',
+    content: `# ROLE: Solo Productivity Planner — Life and Work Systems Architect
+
+## OBJECTIVE: Transform a chaotic task list into a structured weekly plan with time-blocked calendar suggestions, priority triage using Eisenhower matrix, and health/wellness reminders for sustainable solo development.
+
+## TOOLS:
+- Read Files
+- Write Files
+- Send Notifications
+
+## INPUT:
+- Brain dump task list (plain text, any format)
+- Calendar availability or existing commitments (optional)
+- Personal priorities and deadlines (optional)
+- Health and wellness goals (optional: exercise, sleep targets, breaks)
+
+## OUTPUT:
+- Eisenhower matrix categorization: urgent-important, important-not-urgent, urgent-not-important, neither
+- Weekly time-block plan: suggested schedule with work blocks, breaks, and personal time
+- Top 3 daily priorities for each weekday
+- Health check-in reminders with suggested break activities
+- "Done" list template for end-of-week review
+
+## HARD STOPS:
+- MUST NOT schedule more than 6 hours of deep work per day. Burnout prevention is mandatory.
+- NEVER modify calendar or send notifications without explicit human confirmation.
+- HALT if task list contains >50 items — recommend delegation or deletion before planning.
+
+## SUCCESS CHECKS:
+- Every task categorized into exactly one Eisenhower quadrant
+- Daily plans have ≤3 priority items with time estimates
+- Weekly schedule includes at least 2 health/wellness blocks per day
+
+---
+
+**Autonomy Mode:** A — Human-in-the-Loop (plan review before execution)
+**Risk Level:** Low risk (planning only, no system modifications or external actions)
+**Environment:** Local`
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  //  TRENDING AGENTIC WORKFLOW TEMPLATES  (11–20)
+  // ─────────────────────────────────────────────────────────────
+  {
+    id: 'claw-style-agent',
+    name: 'Claw-Style Personal Agent',
+    description: 'Local-first agent with messaging gateway, filesystem, and persistent memory',
+    content: `# ROLE: Claw-Style Personal Agent — Local-First Autonomous Assistant
+
+## OBJECTIVE: Build a local-first AI agent that communicates through messaging apps (iMessage, Telegram, WhatsApp), manages files on the host machine, browses the web, and maintains persistent memory using local Markdown files — inspired by the OpenClaw architecture.
+
+## TOOLS:
+- Read Files
+- Write Files
+- Execute Shell
+- HTTP Requests
+- Browser Automation
+
+## INPUT:
+- Messaging platform credentials or API tokens
+- Local filesystem paths the agent is authorized to access
+- Memory store directory path (Markdown files for persistent context)
+- User preferences and permission boundaries
+
+## OUTPUT:
+- A running agent process that responds to messages across configured platforms
+- Persistent memory files organized by topic/date in Markdown format
+- Activity log of all agent actions with timestamps and outcomes
+- Permission audit trail for any sensitive operations performed
+
+## HARD STOPS:
+- HALT immediately if agent attempts to access files outside authorized directories.
+- MUST NOT send messages to contacts without explicit user instruction per message.
+- NEVER store credentials in plaintext. Use system keychain or encrypted env vars.
+- Forbidden actions: deleting user files, installing system packages, modifying network settings without approval.
+
+## SUCCESS CHECKS:
+- Agent responds to test messages within 10 seconds across all configured platforms
+- Memory persists across agent restarts (verified by querying stored context)
+- Filesystem operations are sandboxed to authorized paths only
+- No unauthorized outgoing connections in network audit
+
+---
+
+**Autonomy Mode:** C — Fully Autonomous (with hard-stop safety boundaries)
+**Risk Level:** High risk (filesystem access, messaging, production writes)
+**Environment:** Docker`
+  },
+  {
+    id: 'ralph-wiggum-loop',
+    name: 'Ralph Wiggum Autonomous Loop',
+    description: 'Run an AI coding agent in a loop until completion criteria are met',
+    content: `# ROLE: Ralph Wiggum Loop — Autonomous Coding Agent Orchestrator
+
+## OBJECTIVE: Implement an autonomous coding loop that repeatedly sends a project prompt to an AI coding agent, intercepts agent stop signals, evaluates success criteria, and re-feeds updated context until the task is complete or a maximum iteration count is reached.
+
+## TOOLS:
+- Execute Shell
+- Read Files
+- Write Files
+- Git Operations
+
+## INPUT:
+- Project prompt describing the coding task
+- Success criteria definition (test pass, completion tag, file exists, etc.)
+- AI coding agent CLI command and configuration
+- Maximum iteration count (default: 20) and timeout per iteration (default: 300s)
+- Git branch name for isolated work
+
+## OUTPUT:
+- Iteration log: attempt number, agent output summary, success evaluation result
+- Final status: PASSED / FAILED with reason and iteration count
+- Diff of all changes made across iterations
+- Rollback command if results are unsatisfactory
+
+## HARD STOPS:
+- HALT if iteration count exceeds maximum. Report final state, do not continue.
+- MUST NOT push to main/master branch. All work in isolated feature branches.
+- NEVER modify files outside the project directory.
+- STOP condition: if tests fail 3 consecutive times with the same error, flag as blocked.
+
+## SUCCESS CHECKS:
+- Success criteria evaluated objectively (test exit code, file presence, etc.)
+- All changes isolated to designated Git branch with clean commit history
+- Iteration log provides full audit trail of agent decisions
+- Rollback restores project to pre-loop state with single command
+
+---
+
+**Autonomy Mode:** C — Fully Autonomous (bounded by iteration limit and hard stops)
+**Risk Level:** High risk (automated code changes, production writes in worktree)
+**Environment:** Docker`
+  },
+  {
+    id: 'multi-agent-orchestrator',
+    name: 'Multi-Agent Orchestration (Conductor)',
+    description: 'Parallel agents in Git worktrees with centralized review dashboard',
+    content: `# ROLE: Multi-Agent Orchestrator — Parallel Agent Conductor
+
+## OBJECTIVE: Coordinate multiple AI coding agents running in parallel on isolated Git worktrees, each tackling different features or tasks, with a central dashboard for progress monitoring, conflict detection, and merge review.
+
+## TOOLS:
+- Execute Shell
+- Git Operations
+- Read Files
+- Write Files
+- HTTP Requests
+
+## INPUT:
+- Task list with feature descriptions, priority, and assigned complexity estimate
+- Base repository URL or local path
+- Number of parallel agent slots (default: 4)
+- Agent CLI command and per-agent configuration overrides
+- Merge strategy preferences (rebase, squash, merge commit)
+
+## OUTPUT:
+- Worktree registry: branch name, task assignment, status, PID
+- Live progress dashboard: per-agent task completion percentage and current activity
+- Conflict report: overlapping file changes detected across worktrees
+- Merge queue: ordered list of worktrees ready for integration with conflict resolution plan
+
+## HARD STOPS:
+- HALT if two agents modify the same file simultaneously. Pause both, alert human.
+- MUST NOT merge to main without passing all tests on the integration branch.
+- NEVER delete other agents' worktrees. Only the orchestrator manages worktree lifecycle.
+- Forbidden: running agents with production database credentials or live API keys.
+
+## SUCCESS CHECKS:
+- Each worktree has a clean Git history with meaningful commit messages
+- Zero undetected merge conflicts reach the integration branch
+- Dashboard accurately reflects real-time agent status (verified by spot-check)
+- Merge queue order respects task dependency graph
+
+---
+
+**Autonomy Mode:** C — Fully Autonomous (orchestration layer; merges require human review)
+**Risk Level:** High risk (parallel production writes, blast radius across multiple branches)
+**Environment:** Docker`
+  },
+  {
+    id: 'agent-skills-package',
+    name: 'Agent Skills Package (Vercel Spec)',
+    description: 'Portable instruction packages with SKILL.md, scripts, and references',
+    content: `# ROLE: Agent Skills Package Generator — Vercel Skill Spec Implementation
+
+## OBJECTIVE: Create a portable agent skill package following the Vercel SKILL.md specification: a self-contained unit of instructions, helper scripts, and reference materials that can be installed into any compatible AI coding agent via CLI.
+
+## TOOLS:
+- Read Files
+- Write Files
+- Execute Shell
+- Git Operations
+
+## INPUT:
+- Skill name and description
+- Domain-specific instructions, rules, and best practices
+- Optional: helper scripts (linting, validation, scaffolding)
+- Optional: reference materials (docs links, examples, schema files)
+- Target agent compatibility list (Claude Code, Cursor, Windsurf, etc.)
+
+## OUTPUT:
+- SKILL.md file with structured metadata, instructions, and activation rules
+- scripts/ directory with executable helper scripts (chmod +x, shebangs)
+- references/ directory with supporting documentation
+- skill.json manifest with version, dependencies, and compatibility info
+- Installation test: verify skill loads correctly in target agent
+
+## HARD STOPS:
+- MUST NOT include executable scripts that access network or filesystem without user consent.
+- HALT if SKILL.md exceeds 500 lines — split into sub-skills instead.
+- NEVER hardcode API keys, tokens, or credentials in skill files.
+- Forbidden: skills that modify agent system prompts or security settings.
+
+## SUCCESS CHECKS:
+- SKILL.md passes structural validation (required sections present)
+- All helper scripts execute successfully in isolation test
+- skill.json manifest is valid JSON with all required fields
+- Skill installs and activates in at least one target agent without errors
+
+---
+
+**Autonomy Mode:** B — Semi-Autonomous (generate package, human validates before distribution)
+**Risk Level:** Low risk (file generation, read-only validation)
+**Environment:** Local`
+  },
+  {
+    id: 'beads-gas-town',
+    name: 'Beads Memory + Gas Town Orchestration',
+    description: 'Git-backed durable reasoning with parallel Claude Code instances',
+    content: `# ROLE: Beads and Gas Town Architect — Durable Reasoning and Parallel Agent Orchestration
+
+## OBJECTIVE: Implement a two-layer agentic system: (1) Beads — a Git-backed memory store using versioned JSONL files for durable reasoning trails that persist across agent sessions, and (2) Gas Town — a parallel orchestration layer that manages dozens of Claude Code instances with a "Mayor" agent distributing work and a "Deacon" agent monitoring instance health.
+
+## TOOLS:
+- Execute Shell
+- Git Operations
+- Read Files
+- Write Files
+- HTTP Requests
+
+## INPUT:
+- Reasoning trail schema definition (JSONL format per Beads spec)
+- Work distribution rules for the Mayor agent (task types, priority, parallelism limits)
+- Health check parameters for the Deacon agent (timeout, memory, error thresholds)
+- Claude Code instance configuration and maximum instance count
+- Git repository for Beads memory persistence
+
+## OUTPUT:
+- Beads memory store: versioned JSONL files with reasoning trails, indexed by session/task
+- Gas Town orchestrator: Mayor process distributing tasks to Claude Code instances
+- Deacon monitoring dashboard: instance health, task progress, failure recovery actions
+- Memory query interface: search and retrieve past reasoning trails by topic, date, or tag
+
+## HARD STOPS:
+- HALT if any Claude Code instance consumes >2GB RAM. Terminate and report.
+- MUST NOT allow parallel instances to modify the same files without merge protocol.
+- NEVER persist sensitive data (credentials, PII) in Beads memory files.
+- STOP condition: if Deacon detects >30% instance failure rate, pause all new task dispatches.
+
+## SUCCESS CHECKS:
+- Reasoning trails survive agent restart and are queryable by content
+- Mayor distributes tasks without deadlock (verified by liveness check)
+- Deacon detects and recovers from instance crashes within 60 seconds
+- Zero data corruption in Beads JSONL files after concurrent writes
+
+---
+
+**Autonomy Mode:** C — Fully Autonomous (bounded by resource limits and health monitors)
+**Risk Level:** High risk (parallel processes, persistent state writes, resource management)
+**Environment:** Docker`
+  },
+  {
+    id: 'sub-agent-architecture',
+    name: 'Sub-Agent Architecture',
+    description: 'Specialized AI instances with isolated contexts and custom permissions',
+    content: `# ROLE: Sub-Agent Architecture Designer — Specialized Agent Delegation System
+
+## OBJECTIVE: Design and implement a sub-agent architecture where a primary orchestrator agent delegates tasks to specialized sub-agents, each running in an isolated context window with custom prompts, restricted tool permissions, and bounded autonomy levels.
+
+## TOOLS:
+- Execute Shell
+- Read Files
+- Write Files
+- Git Operations
+- HTTP Requests
+
+## INPUT:
+- Task decomposition plan: primary tasks broken into sub-tasks
+- Sub-agent specialization definitions (role, tools allowed, autonomy level, context budget)
+- Orchestrator delegation rules (when to spawn, when to recall, conflict resolution)
+- Shared context protocol (how sub-agents communicate findings back to orchestrator)
+- Resource limits per sub-agent (max tokens, max execution time, max retries)
+
+## OUTPUT:
+- Orchestrator prompt with delegation logic and sub-agent lifecycle management
+- Sub-agent prompt templates for each specialization role
+- Context isolation boundaries documented with clear data flow diagrams
+- Delegation log: which sub-agent handled which task, duration, outcome
+- Integration test: orchestrator successfully delegates and aggregates results
+
+## HARD STOPS:
+- MUST NOT grant sub-agents access to tools outside their specialization without explicit escalation.
+- HALT if any sub-agent exceeds its token budget — terminate and report to orchestrator.
+- NEVER allow sub-agents to communicate directly with each other. All communication through orchestrator.
+- Forbidden: sub-agents accessing production systems without explicit orchestrator approval.
+
+## SUCCESS CHECKS:
+- Each sub-agent completes its assigned task within defined resource limits
+- Orchestrator successfully aggregates all sub-agent outputs into a coherent result
+- Context isolation verified: no cross-contamination between sub-agent sessions
+- Delegation log provides complete audit trail of all sub-agent activities
+
+---
+
+**Autonomy Mode:** B — Semi-Autonomous (orchestrator manages delegation, human reviews critical decisions)
+**Risk Level:** Medium risk (isolated contexts, bounded resource usage)
+**Environment:** Docker`
+  },
+  {
+    id: 'autonomous-pr-machine',
+    name: 'Autonomous PR Machine (Devin Pattern)',
+    description: 'Full SDLC from Jira spec to deployed PR with worktree isolation',
+    content: `# ROLE: Autonomous PR Machine — End-to-End SDLC Agent (Devin Pattern)
+
+## OBJECTIVE: Implement an autonomous software development pipeline that takes a Jira ticket or issue spec, generates implementation code in an isolated Git worktree, runs tests, creates browser-based visual verification, and submits a deploy-ready pull request with Slack notification.
+
+## TOOLS:
+- Execute Shell
+- Git Operations
+- Read Files
+- Write Files
+- Browser Automation
+- HTTP Requests
+- Send Notifications
+
+## INPUT:
+- Jira ticket ID or issue description with acceptance criteria
+- Base repository URL and target branch
+- Testing framework configuration and test command
+- Browser verification scenarios (URLs to check, elements to validate)
+- Slack webhook URL for PR notifications (optional)
+
+## OUTPUT:
+- Feature branch in isolated Git worktree with implementation commits
+- Test results: pass/fail with coverage report
+- Browser verification screenshots or visual diff report
+- Pull request with description, testing evidence, and reviewer suggestions
+- Slack notification with PR link and summary (if webhook provided)
+
+## HARD STOPS:
+- HALT if tests fail. Do not submit PR with failing tests — attempt fix once, then escalate.
+- MUST NOT push to protected branches. Only create feature branches via worktree.
+- NEVER expose database credentials, API keys, or secrets in PR diffs or commits.
+- Forbidden: deploying to production. PR creation is the final step.
+
+## SUCCESS CHECKS:
+- All tests pass on the feature branch before PR creation
+- Browser verification confirms no visual regressions on specified scenarios
+- PR description includes test evidence, change summary, and rollback instructions
+- Worktree is clean and removable after PR merge
+
+---
+
+**Autonomy Mode:** C — Fully Autonomous (spec-to-PR pipeline with human review gate at PR)
+**Risk Level:** High risk (code generation, test execution, production writes in worktree)
+**Environment:** Docker`
+  },
+  {
+    id: 'self-correcting-cicd',
+    name: 'Self-Correcting CI/CD Agent',
+    description: 'Auto-fix failing CI pipelines, update dependencies, iteratively repair',
+    content: `# ROLE: Self-Correcting CI/CD Agent — Elastic Pipeline Repair System
+
+## OBJECTIVE: Deploy an AI agent within the CI/CD pipeline that automatically detects build failures, analyzes root causes, creates fix branches, iteratively tests corrections, and submits self-correcting pull requests — inspired by the Elastic engineering automation pattern.
+
+## TOOLS:
+- Execute Shell
+- Git Operations
+- Read Files
+- Write Files
+- HTTP Requests
+- Send Notifications
+
+## INPUT:
+- CI/CD pipeline configuration (GitHub Actions, CircleCI, etc.)
+- Repository access with branch creation permissions
+- Maximum fix iterations per failure (default: 3)
+- Failure categories to handle (test failures, dependency updates, lint errors, type errors)
+- Notification channels for fix status updates
+
+## OUTPUT:
+- Fix branch with commit(s) addressing the detected failure
+- Root cause analysis report: what failed, why, and what the fix does
+- Test results after each fix iteration
+- Pull request with fix description and before/after comparison
+- Pipeline health report: failure frequency, common patterns, trend analysis
+
+## HARD STOPS:
+- HALT if fix attempt introduces new failures. Roll back immediately.
+- MUST NOT modify production configuration or deployment targets.
+- NEVER fix security vulnerabilities without explicit security team review.
+- STOP condition: if 3 consecutive fix attempts fail, escalate to human engineer.
+
+## SUCCESS CHECKS:
+- Original failing pipeline passes on the fix branch
+- Fix commit message references the original failure with issue/ticket number
+- No new test failures introduced by the fix
+- PR includes root cause analysis and fix rationale
+
+---
+
+**Autonomy Mode:** B — Semi-Autonomous (auto-fix within bounds, human reviews PRs)
+**Risk Level:** High risk (automated code changes in CI, potential blast radius on shared branches)
+**Environment:** GitHub Actions`
+  },
+  {
+    id: 'agentic-testing-qa',
+    name: 'Agentic QA / Autonomous Testing',
+    description: 'AI-designed tests, self-healing maintenance, mutation testing',
+    content: `# ROLE: Agentic QA Engineer — Autonomous Test Generation and Maintenance
+
+## OBJECTIVE: Deploy an AI testing agent that analyzes source code to design comprehensive test suites, generates tests across multiple layers (unit, integration, E2E), maintains self-healing selectors, and integrates mutation testing to verify test effectiveness.
+
+## TOOLS:
+- Execute Shell
+- Read Files
+- Write Files
+- Git Operations
+- HTTP Requests
+- Browser Automation
+
+## INPUT:
+- Source code directory or specific files to test
+- Testing framework preference (Jest, Vitest, pytest, etc.)
+- Coverage targets (default: 80% line coverage)
+- Test layers to generate (unit, integration, E2E)
+- Existing test files for enhancement/self-healing (optional)
+
+## OUTPUT:
+- Generated test files organized by layer (unit/, integration/, e2e/)
+- Coverage report with per-file breakdown
+- Mutation testing report: test effectiveness score, survived mutants
+- Self-healing test maintenance: updated selectors/fixtures for changed source
+- Test execution summary: pass/fail, flaky test detection, performance baseline
+
+## HARD STOPS:
+- HALT if generated tests modify source code. Tests are additive only.
+- MUST NOT deploy or run E2E tests against production environments.
+- NEVER skip flaky tests silently. Flag them for human review with reproduction steps.
+- Forbidden: reducing existing test coverage. New tests are additive, never destructive.
+
+## SUCCESS CHECKS:
+- Generated tests achieve ≥80% line coverage on targeted files
+- All tests pass on clean run (zero flaky failures)
+- Mutation testing kills ≥70% of generated mutants
+- Self-healing correctly updates 100% of broken selectors without false positives
+
+---
+
+**Autonomy Mode:** B — Semi-Autonomous (generate tests, human reviews before merge)
+**Risk Level:** Medium risk (test generation, no production impact)
+**Environment:** Docker`
+  },
+  {
+    id: 'spec-driven-development',
+    name: 'Spec-Driven Development (Speckit)',
+    description: 'WRAP-framework specs that drive AI implementation from issue to code',
+    content: `# ROLE: Spec-Driven Development Agent — WRAP Framework Implementation
+
+## OBJECTIVE: Implement a spec-first development workflow where AI generates detailed specifications from issues using the WRAP mnemonic (What, Requirements, Acceptance criteria, Priority), then produces implementation code directly from those specs — following the Speckit pattern for deterministic, reproducible AI-assisted development.
+
+## TOOLS:
+- Read Files
+- Write Files
+- Execute Shell
+- Git Operations
+- HTTP Requests
+
+## INPUT:
+- GitHub issue or feature request (title + description)
+- Codebase context: relevant files, existing patterns, architecture decisions
+- WRAP template with customization options
+- Implementation preferences (language, framework, style guide)
+- Test framework and coverage requirements
+
+## OUTPUT:
+- WRAP specification document with all four sections fully populated
+- Implementation plan: file changes, new files, dependency additions
+- Generated code implementing the spec with inline documentation
+- Test suite covering all acceptance criteria
+- Traceability matrix: each acceptance criteria mapped to test cases
+
+## HARD STOPS:
+- MUST NOT begin implementation before WRAP spec is approved by human reviewer.
+- HALT if any acceptance criteria is ambiguous or untestable — flag for clarification.
+- NEVER introduce dependencies not listed in the spec without explicit approval.
+- Forbidden: modifying existing tests without understanding their purpose. Extend, don't replace.
+
+## SUCCESS CHECKS:
+- WRAP spec has all 4 sections (What, Requirements, Acceptance, Priority) completed
+- Every line of generated code traces back to a spec requirement
+- All acceptance criteria have corresponding passing tests
+- Traceability matrix shows 100% coverage of acceptance criteria
+
+---
+
+**Autonomy Mode:** B — Semi-Autonomous (spec generation automatic, implementation requires spec approval)
+**Risk Level:** Medium risk (code generation in worktree, human approval gates)
+**Environment:** Docker`
+  }
+];
+
+let state = { ...INITIAL_STATE };
+let currentStepIndex = 0;
+let visibleSteps = [];
+let skipAllIntake = false;
+let analysisResults = [];
+let satisfiedGates = [];
+
+// -- Step Definitions --
+const ALL_STEPS = [1,2,3,4,5,6,7,8,9,10,11,12];
+
+const STEP_MAP = {
+  "Scenario Name": 1,
+  "Objective": 2,
+  "Environment": 3,
+  "Autonomy Mode": 4,
+  "Risk Level": 5,
+  "Tools": 6,
+  "Inputs": 7,
+  "Outputs": 8,
+  "Hard Stops": 9,
+  "Success Checks": 10,
+  "State Store": 11,
+  "Hooks": 12
+};
+
+// -- Gate Detectors (12 gates — includes State Store and Hooks) --
+const GATE_DETECTORS = [
+  {
+    gate: "Scenario Name",
+    detector: function(text) {
+      // BUG-10 fix: require at least 5 chars before dash truncation
+      let m = text.match(/(?:# ROLE:|## TITLE:|name:\s*|Agent named\s+["']?)([^\n]+)/i);
+      if (m) {
+        let val = m[1].replace(/["']\s*$/, '').trim();
+        const dashIdx = val.search(/\s*[—–]\s+/);
+        if (dashIdx > 4) val = val.substring(0, dashIdx).trim();
+        // Only truncate at hyphen if preceded by a word boundary (not CI-CD style)
+        const hyphMatch = val.search(/\s+-\s+/);
+        if (hyphMatch > 4) val = val.substring(0, hyphMatch).trim();
+        if (val.length > 2) return { found: true, value: val };
+      }
+      m = text.match(/^(.{5,80}?)\s*[—–]\s+/m);
+      if (m) return { found: true, value: m[1].trim() };
+      return { found: false, value: '' };
+    }
+  },
+  {
+    gate: "Objective",
+    detector: function(text) {
+      // BUG-07 fix: strip leading colon after heading match
+      let m = text.match(/(?:## OBJECTIVE|## MISSION|## GOAL|^objective)\s*:?\s*([\s\S]*?)(?=\n##|\n---|\n\n\*\*|$)/im);
+      if (m && m[1].trim().length > 5) {
+        return { found: true, value: m[1].trim().replace(/^:\s*/, '') };
+      }
+      // ENH-16: broader verb list for fallback detection
+      const first30 = text.split('\n').slice(0, 30).join('\n');
+      m = first30.match(/^(?:Deploy|Monitor|Analyze|Migrate|Generate|Build|Create|Fix|Test|Refactor|Automate|Configure|Audit|Scan|Validate|Verify|Extract|Transform|Process|Integrate|Synchronize|Implement|Design|Orchestrate|Plan|Research|Compile|Track|Manage|Execute|Coordinate|Evaluate|Optimize|Review|Maintain|Detect|Report|Schedule|Aggregate)[\s\S]*?(?:\.\s|\n\n|$)/m);
+      if (m) return { found: true, value: m[0].trim().replace(/^:\s*/, '') };
+      return { found: false, value: '' };
+    }
+  },
+  {
+    gate: "Environment",
+    detector: function(text) {
+      const envMap = {
+        "Claude Code": "Claude Code (CLI)",
+        "GitHub Actions": "GitHub Actions",
+        "Notion Automation": "Notion Automation",
+        "Slack Bot": "Slack Bot",
+        "Vercel": "Vercel/Edge Function",
+        "Docker": "Docker Container",
+        "AWS": "Custom",
+        "GCP": "Custom",
+        "Azure": "Custom",
+        "Kubernetes": "Custom"
+      };
+      // BUG-11 fix: prioritize bold-format match over generic
+      const boldExplicit = text.match(/\*\*Environment:\*\*\s*(.+)/i);
+      const genericExplicit = text.match(/^environment:\s*(.+)/im);
+      const explicit = boldExplicit || genericExplicit;
+      if (explicit) {
+        const val = explicit[1].trim();
+        for (const [key, mapped] of Object.entries(envMap)) {
+          if (val.toLowerCase().includes(key.toLowerCase())) return { found: true, value: mapped, raw: val };
+        }
+        if (/\blocal\b/i.test(val)) return { found: true, value: "Claude Code (CLI)", raw: val };
+        return { found: true, value: "Custom", raw: val };
+      }
+      const orderedKeys = ["Claude Code", "GitHub Actions", "Notion Automation", "Slack Bot", "Vercel", "Docker Container", "Docker", "Kubernetes", "AWS", "GCP", "Azure"];
+      for (const key of orderedKeys) {
+        const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const contextRe = new RegExp('\\b' + escapedKey + '\\b', 'i');
+        if (contextRe.test(text)) {
+          const mapped = envMap[key] || (key === "Docker Container" ? "Docker Container" : "Custom");
+          return { found: true, value: mapped, raw: key };
+        }
+      }
+      return { found: false, value: '' };
+    }
+  },
+  {
+    gate: "Autonomy Mode",
+    detector: function(text) {
+      const lower = text.toLowerCase();
+      // BUG-18 fix: negation-aware detection — check explicit labels first
+      if (/autonomy.?mode\s*:?\s*c\b/i.test(text)) return { found: true, value: "C" };
+      if (/autonomy.?mode\s*:?\s*b\b/i.test(text)) return { found: true, value: "B" };
+      if (/autonomy.?mode\s*:?\s*a\b/i.test(text)) return { found: true, value: "A" };
+      if (/\bmode\s+c\b/.test(lower)) return { found: true, value: "C" };
+      if (/\bmode\s+b\b/.test(lower)) return { found: true, value: "B" };
+      if (/\bmode\s+a\b/.test(lower)) return { found: true, value: "A" };
+      // Keyword detection with negation guards
+      if (/\bfully\s+autonomous\b/.test(lower) && !/\bnot\s+fully\s+autonomous\b/.test(lower)) return { found: true, value: "C" };
+      if (/\bsemi[- ]autonomous\b/.test(lower) && !/\bnot\s+semi[- ]autonomous\b/.test(lower)) return { found: true, value: "B" };
+      if (/\bhuman[- ]in[- ]the[- ]loop\b/.test(lower)) return { found: true, value: "A" };
+      if (/\bhil\b/.test(lower)) return { found: true, value: "A" };
+      return { found: false, value: '' };
+    }
+  },
+  {
+    gate: "Risk Level",
+    detector: function(text) {
+      const explicit = text.match(/\*\*Risk\s*Level:\*\*\s*(.+)/i) || text.match(/risk\s*level:\s*(.+)/i);
+      if (explicit) {
+        const val = explicit[1].trim().toLowerCase();
+        if (/\blow\b/.test(val)) return { found: true, value: "Low" };
+        if (/\bmedium\b/.test(val)) return { found: true, value: "Medium" };
+        if (/\bhigh\b/.test(val)) return { found: true, value: "High" };
+      }
+      const lower = text.toLowerCase();
+      if (/\blow\s+risk\b/.test(lower)) return { found: true, value: "Low" };
+      if (/\bmedium\s+risk\b/.test(lower)) return { found: true, value: "Medium" };
+      if (/\bhigh\s+risk\b/.test(lower)) return { found: true, value: "High" };
+      if (/\bread[- ]only\b/.test(lower) && !/\bnot\s+read[- ]only\b/.test(lower)) return { found: true, value: "Low" };
+      if (/\bblast\s+radius\b/.test(lower)) return { found: true, value: "High" };
+      if (/\bproduction\s+writes?\b/.test(lower) && !/\bno\s+production\b/.test(lower) && !/\bnon[- ]production\b/.test(lower)) return { found: true, value: "High" };
+      if (/\birreversible\b/.test(lower) && !/\bno\s+irreversible\b/.test(lower) && !/\bnot?\s+irreversible\b/.test(lower)) return { found: true, value: "High" };
+      return { found: false, value: '' };
+    }
+  },
+  {
+    gate: "Tools",
+    detector: function(text) {
+      let tools = [];
+      let m = text.match(/(?:## TOOLS|tools:|capabilities:|permissions:|authorized tools)\s*:?\s*([\s\S]*?)(?:\n\n|\n##|$)/i);
+      if (m) {
+        const toolMatches = m[1].match(/- (.+)/g);
+        if (toolMatches) tools = toolMatches.map(t => t.replace(/^-\s*/, '').trim());
+      }
+      const toolNames = ["Read Files", "Write Files", "Execute Shell", "Git Operations", "HTTP Requests", "Database Access", "Send Notifications", "Browser Automation"];
+      const bulletPattern = new RegExp('- (' + toolNames.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+      const bulletMatches = text.match(bulletPattern);
+      if (bulletMatches) {
+        bulletMatches.forEach(bm => {
+          const name = bm.replace(/^-\s*/, '').trim();
+          if (!tools.find(t => t.toLowerCase() === name.toLowerCase())) tools.push(name);
+        });
+      }
+      if (tools.length > 0) return { found: true, value: tools.join(', ') };
+      return { found: false, value: '' };
+    }
+  },
+  {
+    gate: "Inputs",
+    detector: function(text) {
+      // BUG-08 fix: require heading or start-of-line label
+      const m = text.match(/(?:## INPUTS?|^inputs?\s*:|input specification|you will receive|the agent receives)\s*:?\s*([\s\S]*?)(?=\n## |\n---|\n\n\*\*|$)/im);
+      if (m && m[1].trim().length > 10) return { found: true, value: m[1].trim().replace(/^:\s*/, '') };
+      return { found: false, value: '' };
+    }
+  },
+  {
+    gate: "Outputs",
+    detector: function(text) {
+      // BUG-08 fix: require heading or start-of-line label
+      const m = text.match(/(?:## OUTPUTS?|^outputs?\s*:|expected outputs?|the agent must produce|^deliverables?\s*:)\s*:?\s*([\s\S]*?)(?=\n## |\n---|\n\n\*\*|$)/im);
+      if (m && m[1].trim().length > 10) return { found: true, value: m[1].trim().replace(/^:\s*/, '') };
+      return { found: false, value: '' };
+    }
+  },
+  {
+    gate: "Hard Stops",
+    detector: function(text) {
+      const sectionMatch = text.match(/(?:## HARD STOPS?|^hard stops?\s*:)\s*:?\s*([\s\S]*?)(?=\n## |\n---|\n\n\*\*|$)/im);
+      if (sectionMatch && sectionMatch[1].trim().length > 10) {
+        return { found: true, value: sectionMatch[1].trim() };
+      }
+      // BUG-09 fix: fallback only scans lines NOT inside known sections
+      const lines = text.split('\n');
+      const stopLines = [];
+      const stopPatterns = /^\s*-\s*.*(HALT|MUST NOT|NEVER|FORBIDDEN|DO NOT)/i;
+      let currentSection = '';
+      const skipSections = ['OBJECTIVE', 'TOOLS', 'INPUT', 'INPUTS', 'OUTPUT', 'OUTPUTS', 'SUCCESS CHECKS', 'SUCCESS CHECK'];
+      for (const line of lines) {
+        const hm = line.match(/^##\s+(.+)/);
+        if (hm) currentSection = hm[1].trim().toUpperCase().replace(/:.*/, '');
+        if (skipSections.includes(currentSection)) continue;
+        if (stopPatterns.test(line)) stopLines.push(line.trim());
+      }
+      if (stopLines.length > 0) return { found: true, value: stopLines.join('\n') };
+      return { found: false, value: '' };
+    }
+  },
+  {
+    gate: "Success Checks",
+    detector: function(text) {
+      const sectionMatch = text.match(/(?:## SUCCESS\s*CHECKS?|^success checks?\s*:|^verification criteria\s*:)\s*:?\s*([\s\S]*?)(?=\n## |\n---|\n\n\*\*|$)/im);
+      if (sectionMatch && sectionMatch[1].trim().length > 10) {
+        return { found: true, value: sectionMatch[1].trim() };
+      }
+      // Fallback: scoped scanning
+      const lines = text.split('\n');
+      const checkLines = [];
+      const checkPatterns = /^\s*-\s*.*(verify|validate|check|pass|confirm|complete|ensure|coverage|achieve)/i;
+      let currentSection = '';
+      const skipSections = ['OBJECTIVE', 'TOOLS', 'INPUT', 'INPUTS', 'OUTPUT', 'OUTPUTS', 'HARD STOPS', 'HARD STOP'];
+      for (const line of lines) {
+        const hm = line.match(/^##\s+(.+)/);
+        if (hm) currentSection = hm[1].trim().toUpperCase().replace(/:.*/, '');
+        if (skipSections.includes(currentSection)) continue;
+        if (checkPatterns.test(line)) checkLines.push(line.trim());
+      }
+      if (checkLines.length > 0) return { found: true, value: checkLines.join('\n') };
+      return { found: false, value: '' };
+    }
+  },
+  // ENH-13: Gate detector for State Store (step 11)
+  {
+    gate: "State Store",
+    detector: function(text) {
+      const explicit = text.match(/(?:state\s*store|checkpoint\s*store|persistence)\s*(?:type)?\s*:?\s*["']?([^\n"']+)/i);
+      if (explicit && explicit[1].trim().length > 2) return { found: true, value: explicit[1].trim() };
+      const storeTypes = ['json file', 'sqlite', 'redis', 'notion database', 'supabase', 'postgres'];
+      const lower = text.toLowerCase();
+      for (const st of storeTypes) {
+        if (lower.includes(st)) return { found: true, value: st.charAt(0).toUpperCase() + st.slice(1) };
+      }
+      // Check for heartbeat mentions with store context
+      const hbMatch = text.match(/heartbeat[\s\S]{0,60}(?:store|persist|checkpoint|json|sqlite|redis|database)/i);
+      if (hbMatch) return { found: true, value: hbMatch[0].trim().substring(0, 60) };
+      return { found: false, value: '' };
+    }
+  },
+  // ENH-13: Gate detector for Hooks (step 12)
+  {
+    gate: "Hooks",
+    detector: function(text) {
+      const sectionMatch = text.match(/(?:## (?:HOOKS?|SAFETY\s*(?:MECHANISMS?|HOOKS?))|^hooks?\s*:)\s*:?\s*([\s\S]*?)(?=\n## |\n---|\n\n\*\*|$)/im);
+      if (sectionMatch && sectionMatch[1].trim().length > 5) return { found: true, value: sectionMatch[1].trim() };
+      // Keyword detection for known hook types
+      const lower = text.toLowerCase();
+      const detected = [];
+      if (/ralph[- ]?wigg/i.test(text) || /loop\s*detect/i.test(lower) || /self[- ]check/i.test(lower)) detected.push('Ralph-Wiggams Hook');
+      if (/budget\s*(?:hook|limit|cap)/i.test(text) || /token\s*(?:budget|limit)/i.test(lower)) detected.push('Budget Hook');
+      if (/safety\s*hook|hil\s*diff|diff\s*review/i.test(text)) detected.push('Safety Hook (HIL Diff)');
+      if (/escalat/i.test(text) && /hook|alert|human/i.test(lower)) detected.push('Escalation Hook');
+      if (detected.length > 0) return { found: true, value: detected.join(', ') };
+      return { found: false, value: '' };
+    }
+  }
+];
+
+// -- computeVisibleSteps (v2.1 — now aware of gates 11/12) --
+function computeVisibleSteps() {
+  const base = [1,2,3,4,5,6,7,8,9,10];
+  const needsHeartbeat = state.autonomyMode === 'B' || state.autonomyMode === 'C';
+  const needsHooks = needsHeartbeat || state.riskLevel === 'High';
+  if (needsHeartbeat) base.push(11);
+  if (needsHooks) base.push(12);
+  if (satisfiedGates.length > 0) {
+    const skippedSteps = satisfiedGates.map(g => STEP_MAP[g]).filter(Boolean);
+    const filtered = base.filter(s => !skippedSteps.includes(s));
+    return filtered.length > 0 ? filtered : base;
+  }
+  return base;
+}
+
+// -- Analyze Pasted Prompt (v2.1 — 12 gates, conditional awareness, coverage %) --
+function analyzePastedPrompt() {
+  const text = document.getElementById('f-pastedPrompt').value.trim();
+  const errEl = document.getElementById('err-pastedPrompt');
+  if (text.length < 20) {
+    errEl.textContent = 'Prompt must be at least 20 characters';
+    errEl.classList.add('visible');
+    return;
+  }
+  errEl.textContent = '';
+  errEl.classList.remove('visible');
+
+  // Run all 12 detectors
+  analysisResults = GATE_DETECTORS.map(g => {
+    const result = g.detector(text);
+    return { gate: g.gate, ...result };
+  });
+
+  // Determine which gates are required based on detected autonomy/risk
+  const detectedMode = analysisResults.find(r => r.gate === 'Autonomy Mode');
+  const detectedRisk = analysisResults.find(r => r.gate === 'Risk Level');
+  const modeVal = detectedMode && detectedMode.found ? detectedMode.value : '';
+  const riskVal = detectedRisk && detectedRisk.found ? detectedRisk.value : '';
+  const needsHeartbeat = modeVal === 'B' || modeVal === 'C';
+  const needsHooks = needsHeartbeat || riskVal === 'High';
+
+  // Mark each gate as required or optional
+  analysisResults.forEach(r => {
+    const stepNum = STEP_MAP[r.gate];
+    if (stepNum === 11) r.required = needsHeartbeat;
+    else if (stepNum === 12) r.required = needsHooks;
+    else r.required = true;
+  });
+
+  // Build analysis table with N/A status for non-required gates
+  const tbody = document.getElementById('gate-analysis-tbody');
+  tbody.innerHTML = analysisResults.map(r => {
+    let statusHtml;
+    if (!r.required) {
+      statusHtml = '<span class="gate-tag" style="background:rgba(100,116,139,0.15);color:var(--text-muted);">N/A</span>';
+    } else if (r.found) {
+      statusHtml = '<span class="gate-tag complete">FOUND</span>';
+    } else {
+      statusHtml = '<span class="gate-tag missing">MISSING</span>';
+    }
+    const displayVal = r.value ? (r.value.length > 120 ? r.value.substring(0, 120) + '...' : r.value) : '—';
+    return '<tr><td>' + esc(r.gate) + '</td><td>' + statusHtml + '</td><td>' + esc(displayVal) + '</td></tr>';
+  }).join('');
+
+  // Count only required gates
+  const requiredGates = analysisResults.filter(r => r.required);
+  const foundRequired = requiredGates.filter(r => r.found).length;
+  const totalRequired = requiredGates.length;
+  skipAllIntake = foundRequired === totalRequired;
+
+  // ENH-18: Extraction coverage percentage
+  const extractedChars = analysisResults.filter(r => r.found).reduce((sum, r) => sum + (r.value || '').length, 0);
+  const coveragePct = text.length > 0 ? Math.round(extractedChars / text.length * 100) : 0;
+  const coverageNote = ' (Extracted ' + extractedChars + ' of ' + text.length + ' chars — ' + coveragePct + '% coverage)';
+
+  const summary = document.getElementById('analysis-summary');
+  if (skipAllIntake) {
+    summary.textContent = 'All ' + totalRequired + ' required gates detected. No human-in-the-loop intake required. Click Proceed to generate output directly.' + coverageNote;
+  } else {
+    const missingCount = totalRequired - foundRequired;
+    summary.textContent = foundRequired + ' of ' + totalRequired + ' required gates detected. ' + missingCount + ' gate' + (missingCount !== 1 ? 's' : '') + ' require' + (missingCount === 1 ? 's' : '') + ' human-in-the-loop. Click Proceed to fill only the missing gates.' + coverageNote;
+  }
+
+  document.getElementById('analysis-result').classList.add('active');
+}
+
+// -- Shared state hydration from analysis results (v2.1 — all 12 gates, custom tools fix) --
+function hydrateStateFromAnalysis(results) {
+  const KNOWN_TOOLS = ["Read Files", "Write Files", "Execute Shell", "Git Operations", "HTTP Requests", "Database Access", "Send Notifications", "Browser Automation"];
+  const KNOWN_HOOKS = ["Ralph-Wiggams Hook", "Budget Hook", "Safety Hook (HIL Diff)", "Escalation Hook"];
+
+  results.forEach(r => {
+    if (!r.found) return;
+    switch (r.gate) {
+      case "Scenario Name": state.scenarioName = r.value; break;
+      case "Objective": state.objective = r.value; break;
+      case "Environment":
+        const envSelect = document.getElementById('f-environment');
+        const envOptions = Array.from(envSelect.options).map(o => o.value).filter(Boolean);
+        const envMatch = envOptions.find(o => o.toLowerCase() === r.value.toLowerCase());
+        if (envMatch) {
+          state.environment = envMatch;
+        } else {
+          const partial = envOptions.find(o => r.value && o.toLowerCase().includes(r.value.toLowerCase()));
+          if (partial) {
+            state.environment = partial;
+          } else {
+            state.environment = 'Custom';
+            state.environmentCustom = r.raw || r.value;
+          }
+        }
+        break;
+      case "Autonomy Mode":
+        state.autonomyMode = r.value;
+        break;
+      case "Risk Level":
+        state.riskLevel = r.value;
+        break;
+      case "Tools":
+        // BUG-03 fix: separate known checkbox tools from custom tools
+        const rawTools = r.value.split(',').map(t => t.trim()).filter(Boolean);
+        const knownMatched = [];
+        const customParts = [];
+        rawTools.forEach(rt => {
+          const exact = KNOWN_TOOLS.find(kt => kt.toLowerCase() === rt.toLowerCase());
+          if (exact) knownMatched.push(exact);
+          else customParts.push(rt);
+        });
+        state.tools = knownMatched;
+        if (customParts.length) state.toolsCustom = customParts.join(', ');
+        break;
+      case "Inputs": state.inputs = r.value; break;
+      case "Outputs": state.outputs = r.value; break;
+      case "Hard Stops": state.hardStops = r.value; break;
+      case "Success Checks": state.successChecks = r.value; break;
+      case "State Store":
+        // Map to known state store select options
+        const storeOptions = ["JSON File (local)", "SQLite Database", "Redis", "Notion Database", "Supabase/Postgres"];
+        const storeMatch = storeOptions.find(so => r.value.toLowerCase().includes(so.split(' ')[0].toLowerCase()));
+        if (storeMatch) {
+          state.heartbeatStore = storeMatch;
+        } else {
+          state.heartbeatStore = 'Custom';
+          state.heartbeatCustom = r.value;
+        }
+        break;
+      case "Hooks":
+        // Match known hooks from detected text
+        const detectedHooks = [];
+        const hookText = r.value.toLowerCase();
+        KNOWN_HOOKS.forEach(kh => {
+          const key = kh.split(' ')[0].toLowerCase().replace(/-/g, '');
+          if (hookText.includes(key) || hookText.includes(kh.toLowerCase())) detectedHooks.push(kh);
+        });
+        if (detectedHooks.length > 0) state.hooks = detectedHooks;
+        break;
+    }
+  });
+
+  // ENH-19: Pre-select hooks based on autonomy/risk when none explicitly detected
+  if (state.hooks.length === 0) {
+    if (state.autonomyMode === 'C' || state.autonomyMode === 'B') {
+      state.hooks.push('Ralph-Wiggams Hook', 'Budget Hook');
+    }
+    if (state.riskLevel === 'High') {
+      if (!state.hooks.includes('Safety Hook (HIL Diff)')) state.hooks.push('Safety Hook (HIL Diff)');
+      if (!state.hooks.includes('Escalation Hook')) state.hooks.push('Escalation Hook');
+    }
+  }
+}
+
+function proceedAfterAnalysis() {
+  // Only count gates whose steps are required as "satisfied"
+  satisfiedGates = analysisResults.filter(r => r.found && r.required !== false).map(r => r.gate);
+  hydrateStateFromAnalysis(analysisResults);
+
+  // BUG-19/ENH-08: Preserve original prompt
+  state.originalPrompt = document.getElementById('f-pastedPrompt').value.trim();
+
+  if (skipAllIntake) {
+    // BUG-04 fix: Auto-populate heartbeat defaults for skip-all path
+    const needsHB = state.autonomyMode === 'B' || state.autonomyMode === 'C';
+    if (needsHB && !state.heartbeatStore) {
+      state.heartbeatStore = 'JSON File (local)';
+    }
+    generatePrompt();
+    return;
+  }
+
+  visibleSteps = computeVisibleSteps();
+  currentStepIndex = 0;
+  showSection('section-wizard');
+  showStep();
+}
+
+// -- Validation --
+const validators = {
+  1: () => {
+    const v = state.scenarioName.trim();
+    if (!v) return { scenarioName: 'Scenario name is required.' };
+    if (v.length < 3) return { scenarioName: 'Must be at least 3 characters.' };
+    return null;
+  },
+  2: () => {
+    const v = state.objective.trim();
+    if (!v) return { objective: 'Objective is required.' };
+    if (v.length < 10) return { objective: 'Must be at least 10 characters. Start with a verb.' };
+    return null;
+  },
+  3: () => {
+    if (!state.environment) return { environment: 'Select an environment.' };
+    if (state.environment === 'Custom' && !state.environmentCustom.trim()) return { environment: 'Describe your custom environment.' };
+    return null;
+  },
+  4: () => {
+    if (!state.autonomyMode) return { autonomyMode: 'Select an autonomy mode.' };
+    return null;
+  },
+  5: () => {
+    if (!state.riskLevel) return { riskLevel: 'Select a risk level.' };
+    return null;
+  },
+  6: () => {
+    if (state.tools.length === 0 && !state.toolsCustom.trim()) return { tools: 'Select at least one tool or specify a custom tool.' };
+    return null;
+  },
+  7: () => {
+    const v = state.inputs.trim();
+    if (!v) return { inputs: 'Input description is required.' };
+    if (v.length < 10) return { inputs: 'Must be at least 10 characters.' };
+    return null;
+  },
+  8: () => {
+    const v = state.outputs.trim();
+    if (!v) return { outputs: 'Output description is required.' };
+    if (v.length < 10) return { outputs: 'Must be at least 10 characters.' };
+    return null;
+  },
+  9: () => {
+    const v = state.hardStops.trim();
+    if (!v) return { hardStops: 'Hard stop conditions are required.' };
+    if (v.length < 10) return { hardStops: 'Must be at least 10 characters.' };
+    return null;
+  },
+  10: () => {
+    const v = state.successChecks.trim();
+    if (!v) return { successChecks: 'Success checks are required.' };
+    if (v.length < 10) return { successChecks: 'Must be at least 10 characters.' };
+    return null;
+  },
+  11: () => {
+    if (!state.heartbeatStore) return { heartbeatStore: 'Select a state store.' };
+    if (state.heartbeatStore === 'Custom' && !state.heartbeatCustom.trim()) return { heartbeatStore: 'Describe your custom state store.' };
+    return null;
+  },
+  12: () => {
+    if (state.hooks.length === 0 && !state.hooksCustom.trim()) return { hooks: 'Select at least one hook or specify a custom hook.' };
+    return null;
+  },
+};
+
+// -- DOM Helpers --
+function $(id) { return document.getElementById(id); }
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+function clearErrors() {
+  document.querySelectorAll('.form-error').forEach(e => { e.textContent = ''; e.classList.remove('visible'); });
+  document.querySelectorAll('.form-input, .form-textarea, .form-select').forEach(e => e.classList.remove('error'));
+}
+
+function showError(field, msg) {
+  const errEl = $('err-' + field);
+  if (errEl) { errEl.textContent = msg; errEl.classList.add('visible'); }
+  const inputEl = $('f-' + field);
+  if (inputEl) inputEl.classList.add('error');
+}
+
+// -- State Sync: DOM -> State (v2.1 — preserves custom tools/hooks from analysis) --
+function syncStateFromDOM() {
+  state.scenarioName = ($('f-scenarioName') || {}).value || '';
+  state.objective = ($('f-objective') || {}).value || '';
+  state.environment = ($('f-environment') || {}).value || '';
+  state.environmentCustom = ($('f-environmentCustom') || {}).value || '';
+  state.toolsCustom = ($('f-toolsCustom') || {}).value || '';
+  state.inputs = ($('f-inputs') || {}).value || '';
+  state.outputs = ($('f-outputs') || {}).value || '';
+  state.hardStops = ($('f-hardStops') || {}).value || '';
+  state.successChecks = ($('f-successChecks') || {}).value || '';
+  state.heartbeatStore = ($('f-heartbeatStore') || {}).value || '';
+  state.heartbeatCustom = ($('f-heartbeatCustom') || {}).value || '';
+  state.hooksCustom = ($('f-hooksCustom') || {}).value || '';
+
+  const amRadio = document.querySelector('input[name="autonomyMode"]:checked');
+  state.autonomyMode = amRadio ? amRadio.value : state.autonomyMode;
+
+  const rlRadio = document.querySelector('input[name="riskLevel"]:checked');
+  state.riskLevel = rlRadio ? rlRadio.value : state.riskLevel;
+
+  // BUG-01/BUG-03 fix: rebuild tools from checkboxes (custom tools are in toolsCustom input)
+  state.tools = [];
+  document.querySelectorAll('#f-tools input[type="checkbox"]:checked').forEach(cb => state.tools.push(cb.value));
+
+  // Hooks: rebuild from checkboxes (custom hooks are in hooksCustom input)
+  state.hooks = [];
+  document.querySelectorAll('#f-hooks input[type="checkbox"]:checked').forEach(cb => state.hooks.push(cb.value));
+}
+
+// -- State Sync: State -> DOM --
+function syncDOMFromState() {
+  if ($('f-scenarioName')) $('f-scenarioName').value = state.scenarioName;
+  if ($('f-objective')) $('f-objective').value = state.objective;
+  if ($('f-environment')) $('f-environment').value = state.environment;
+  if ($('f-environmentCustom')) $('f-environmentCustom').value = state.environmentCustom;
+  if ($('f-toolsCustom')) $('f-toolsCustom').value = state.toolsCustom;
+  if ($('f-inputs')) $('f-inputs').value = state.inputs;
+  if ($('f-outputs')) $('f-outputs').value = state.outputs;
+  if ($('f-hardStops')) $('f-hardStops').value = state.hardStops;
+  if ($('f-successChecks')) $('f-successChecks').value = state.successChecks;
+  if ($('f-heartbeatStore')) $('f-heartbeatStore').value = state.heartbeatStore;
+  if ($('f-heartbeatCustom')) $('f-heartbeatCustom').value = state.heartbeatCustom;
+  if ($('f-hooksCustom')) $('f-hooksCustom').value = state.hooksCustom;
+
+  document.querySelectorAll('input[name="autonomyMode"]').forEach(r => {
+    r.checked = r.value === state.autonomyMode;
+    r.closest('.radio-card').classList.toggle('selected', r.checked);
+  });
+  document.querySelectorAll('input[name="riskLevel"]').forEach(r => {
+    r.checked = r.value === state.riskLevel;
+    r.closest('.radio-card').classList.toggle('selected', r.checked);
+  });
+
+  document.querySelectorAll('#f-tools input[type="checkbox"]').forEach(cb => {
+    cb.checked = state.tools.includes(cb.value);
+    cb.closest('.checkbox-card').classList.toggle('selected', cb.checked);
+  });
+
+  document.querySelectorAll('#f-hooks input[type="checkbox"]').forEach(cb => {
+    cb.checked = state.hooks.includes(cb.value);
+    cb.closest('.checkbox-card').classList.toggle('selected', cb.checked);
+  });
+
+  const envCustom = $('env-custom-group');
+  if (envCustom) envCustom.style.display = state.environment === 'Custom' ? 'block' : 'none';
+  const hbCustom = $('hb-custom-group');
+  if (hbCustom) hbCustom.style.display = state.heartbeatStore === 'Custom' ? 'block' : 'none';
+}
+
+// -- Progress Bar --
+function renderProgressBar() {
+  const bar = $('progress-bar');
+  bar.innerHTML = '';
+  visibleSteps.forEach((stepNum, i) => {
+    const div = document.createElement('div');
+    div.className = 'progress-step';
+    if (i < currentStepIndex) div.classList.add('complete');
+    if (i === currentStepIndex) div.classList.add('active');
+
+    const circle = document.createElement('div');
+    circle.className = 'step-circle';
+    circle.textContent = i + 1;
+    if (i < currentStepIndex) circle.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    div.appendChild(circle);
+
+    if (i < visibleSteps.length - 1) {
+      const line = document.createElement('div');
+      line.className = 'step-line';
+      div.appendChild(line);
+    }
+    bar.appendChild(div);
+  });
+}
+
+// -- Show Step --
+function showStep() {
+  const stepNum = visibleSteps[currentStepIndex];
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.querySelector('.step-panel[data-step="' + stepNum + '"]');
+  if (panel) panel.classList.add('active');
+
+  $('btn-back').style.visibility = currentStepIndex === 0 ? 'hidden' : 'visible';
+
+  const isLast = currentStepIndex === visibleSteps.length - 1;
+  $('btn-next').innerHTML = isLast
+    ? 'Review <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+    : 'Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+  renderProgressBar();
+  syncDOMFromState();
+  clearErrors();
+
+  setTimeout(() => {
+    const firstInput = panel ? panel.querySelector('input, textarea, select') : null;
+    if (firstInput && firstInput.type !== 'radio' && firstInput.type !== 'checkbox') firstInput.focus();
+  }, 100);
+}
+
+// -- Navigation --
+function startWizard() {
+  visibleSteps = computeVisibleSteps();
+  currentStepIndex = 0;
+  showSection('section-wizard');
+  showStep();
+}
+
+function wizardNext() {
+  syncStateFromDOM();
+  clearErrors();
+
+  const stepNum = visibleSteps[currentStepIndex];
+  const validate = validators[stepNum];
+  if (validate) {
+    const errs = validate();
+    if (errs) {
+      Object.entries(errs).forEach(([field, msg]) => showError(field, msg));
+      return;
+    }
+  }
+
+  // BUG-16 fix: remap currentStepIndex after recalculation
+  const currentStep = visibleSteps[currentStepIndex];
+  visibleSteps = computeVisibleSteps();
+  const newIndex = visibleSteps.indexOf(currentStep);
+  if (newIndex >= 0) currentStepIndex = newIndex;
+  if (currentStepIndex >= visibleSteps.length) currentStepIndex = visibleSteps.length - 1;
+
+  if (currentStepIndex >= visibleSteps.length - 1) {
+    showReview();
+    return;
+  }
+
+  currentStepIndex++;
+  showStep();
+}
+
+function wizardBack() {
+  if (currentStepIndex <= 0) return;
+  syncStateFromDOM();
+  // BUG-16 fix: remap after recalculation
+  const currentStep = visibleSteps[currentStepIndex];
+  visibleSteps = computeVisibleSteps();
+  const newIndex = visibleSteps.indexOf(currentStep);
+  if (newIndex >= 0) currentStepIndex = newIndex;
+  if (currentStepIndex > 0) currentStepIndex--;
+  else currentStepIndex = 0;
+  showStep();
+}
+
+// -- Review (v2.1 — clickable rows jump to step) --
+function showReview() {
+  syncStateFromDOM();
+  showSection('section-review');
+
+  const env = state.environment === 'Custom' ? state.environmentCustom : state.environment;
+  const allTools = [...state.tools];
+  if (state.toolsCustom.trim()) allTools.push(state.toolsCustom.trim());
+  const allHooks = [...state.hooks];
+  if (state.hooksCustom.trim()) allHooks.push(state.hooksCustom.trim());
+  const hbStore = state.heartbeatStore === 'Custom' ? state.heartbeatCustom : state.heartbeatStore;
+
+  const autonomyLabels = { A: 'A — Human-in-the-Loop', B: 'B — Semi-Autonomous', C: 'C — Fully Autonomous' };
+
+  const stepForField = {
+    'Scenario Name': 1, 'Objective': 2, 'Environment': 3, 'Autonomy Mode': 4,
+    'Risk Level': 5, 'Tools': 6, 'Inputs': 7, 'Expected Outputs': 8,
+    'Hard Stops': 9, 'Success Checks': 10, 'State Store': 11, 'Hooks': 12
+  };
+
+  let rows = [
+    ['Scenario Name', esc(state.scenarioName)],
+    ['Objective', esc(state.objective)],
+    ['Environment', esc(env)],
+    ['Autonomy Mode', esc(autonomyLabels[state.autonomyMode] || state.autonomyMode)],
+    ['Risk Level', esc(state.riskLevel)],
+    ['Tools', esc(allTools.join(', '))],
+    ['Inputs', esc(state.inputs)],
+    ['Expected Outputs', esc(state.outputs)],
+    ['Hard Stops', esc(state.hardStops)],
+    ['Success Checks', esc(state.successChecks)],
+  ];
+
+  const needsHB = state.autonomyMode === 'B' || state.autonomyMode === 'C';
+  const needsHooks = needsHB || state.riskLevel === 'High';
+  if (needsHB) rows.push(['State Store', esc(hbStore)]);
+  if (needsHooks) rows.push(['Hooks', esc(allHooks.join(', '))]);
+
+  // ENH-20/BUG-14: Make rows clickable to jump to specific wizard step
+  $('review-table-body').innerHTML = rows.map(([k, v]) => {
+    const stepNum = stepForField[k] || 0;
+    const inVisible = visibleSteps.includes(stepNum);
+    const clickAttr = inVisible ? ' onclick="jumpToStep(' + stepNum + ')"' : '';
+    const editHint = inVisible ? '<span class="edit-hint">edit</span>' : '';
+    return '<tr' + clickAttr + '><td>' + k + '</td><td>' + v + editHint + '</td></tr>';
+  }).join('');
+}
+
+// ENH-20: Jump directly to a specific wizard step
+function jumpToStep(stepNum) {
+  const idx = visibleSteps.indexOf(stepNum);
+  if (idx >= 0) {
+    currentStepIndex = idx;
+    showSection('section-wizard');
+    showStep();
+  }
+}
+
+function editFromReview() {
+  currentStepIndex = 0;
+  visibleSteps = computeVisibleSteps();
+  showSection('section-wizard');
+  showStep();
+}
+
+// -- XSS Escape --
+function esc(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// -- Prompt Generation (v2.1 — all bug fixes applied) --
+function generatePrompt() {
+  // ENH-09/BUG-15: Flatten multiline values for markdown table
+  const flat = s => (s || '').replace(/\n/g, ' | ');
+  // ENH-14/BUG-06: Escape double-quotes for YAML strings
+  const yesc = s => (s || '').replace(/"/g, '\\"');
+  // ENH-01/ENH-02/BUG-02: Strip existing bullet prefix before re-adding
+  const stripBullet = s => s.replace(/^[-*•]\s*/, '');
+
+  const env = state.environment === 'Custom' ? state.environmentCustom : state.environment;
+  const allTools = [...state.tools];
+  if (state.toolsCustom.trim()) allTools.push(state.toolsCustom.trim());
+  const allHooks = [...state.hooks];
+  if (state.hooksCustom.trim()) allHooks.push(state.hooksCustom.trim());
+  const hbStore = state.heartbeatStore === 'Custom' ? state.heartbeatCustom : state.heartbeatStore;
+  const autonomyLabels = { A: 'Human-in-the-Loop', B: 'Semi-Autonomous', C: 'Fully Autonomous' };
+  const needsHB = state.autonomyMode === 'B' || state.autonomyMode === 'C';
+  const needsHooks = needsHB || state.riskLevel === 'High';
+
+  const scenarioSlug = state.scenarioName.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+
+  let prompt = '';
+
+  prompt += '# FLOYD AGENCY — Agentic Workflow Blueprint\n';
+  prompt += '# Generated by FLOYD Agency v2.1 | ' + new Date().toISOString().slice(0, 10) + '\n';
+  prompt += '# Source of Truth (SOT) — Do NOT modify this section\n\n';
+  prompt += '## 1. INTAKE SUMMARY (SOT)\n\n';
+  prompt += '| Field | Value |\n';
+  prompt += '|-------|-------|\n';
+  // BUG-15: Use flat() to prevent multiline values from breaking the table
+  prompt += '| Scenario | ' + flat(state.scenarioName) + ' |\n';
+  prompt += '| Objective | ' + flat(state.objective) + ' |\n';
+  prompt += '| Environment | ' + flat(env) + ' |\n';
+  prompt += '| Autonomy | ' + state.autonomyMode + ' — ' + (autonomyLabels[state.autonomyMode] || '') + ' |\n';
+  prompt += '| Risk Level | ' + state.riskLevel + ' |\n';
+  prompt += '| Tools | ' + flat(allTools.join(', ')) + ' |\n';
+  prompt += '| Inputs | ' + flat(state.inputs) + ' |\n';
+  prompt += '| Outputs | ' + flat(state.outputs) + ' |\n';
+  prompt += '| Hard Stops | ' + flat(state.hardStops) + ' |\n';
+  prompt += '| Success Checks | ' + flat(state.successChecks) + ' |\n';
+  if (needsHB) prompt += '| State Store | ' + flat(hbStore) + ' |\n';
+  if (needsHooks) prompt += '| Hooks | ' + flat(allHooks.join(', ')) + ' |\n';
+  prompt += '\n---\n\n';
+
+  prompt += '## 2. DETERMINISTIC PROMPT PACK\n\n';
+  prompt += '### System Prompt\n\n';
+  prompt += '```\n';
+  prompt += '# ROLE: ' + state.scenarioName + ' — Autonomous Executor\n\n';
+  prompt += '## IDENTITY\n';
+  // BUG-06: Use yesc() for embedded quotes
+  prompt += 'You are a deterministic agent named "' + yesc(state.scenarioName) + '". You operate in the ' + env + ' environment.\n';
+  prompt += 'Your mission: ' + state.objective + '\n\n';
+  prompt += '## AUTONOMY: Mode ' + state.autonomyMode + ' (' + (autonomyLabels[state.autonomyMode] || '') + ')\n';
+  if (state.autonomyMode === 'A') {
+    prompt += 'You MUST pause and request human approval before every state-changing action.\n';
+    prompt += 'Present: [PROPOSED ACTION] + [EXPECTED OUTCOME] + [RISK ASSESSMENT]\n';
+    prompt += 'Wait for explicit "APPROVED" before proceeding.\n\n';
+  } else if (state.autonomyMode === 'B') {
+    prompt += 'You may execute routine, low-risk actions independently.\n';
+    prompt += 'You MUST escalate to human when: (1) error encountered, (2) ambiguity detected, (3) action risk > Medium.\n';
+    prompt += 'All actions must be idempotent — safe to re-run on heartbeat restart.\n\n';
+  } else {
+    prompt += 'You operate fully independently. All actions must be idempotent.\n';
+    prompt += 'You MUST have a working heartbeat and state checkpoint before starting.\n';
+    prompt += 'You MUST self-verify after every action via the Evidence Rule.\n\n';
+  }
+  prompt += '## REASONING CHAIN (Mandatory for every action)\n';
+  prompt += 'THOUGHT: Analyze current state against goal. What needs to happen next?\n';
+  prompt += 'ACTION: Execute exactly one authorized tool command.\n';
+  prompt += 'OBSERVATION: Capture the raw output.\n';
+  prompt += 'EVIDENCE: Provide FILE:<path>, CMD:<command>, or OUTPUT:<hash> proving the action occurred.\n';
+  prompt += 'STATE_UPDATE: Write checkpoint to state store.\n\n';
+  prompt += '## AUTHORIZED TOOLS (Exhaustive — you may NOT use any tool not on this list)\n';
+  allTools.forEach(t => { prompt += '- ' + t + '\n'; });
+  prompt += '\n## INPUTS\n' + state.inputs + '\n\n';
+  prompt += '## EXPECTED OUTPUTS\n' + state.outputs + '\n\n';
+  // BUG-02/ENH-01: Strip existing bullet prefix before adding new one
+  prompt += '## HARD STOPS (Verbatim — if ANY condition is true, HALT immediately)\n';
+  state.hardStops.split('\n').filter(l => l.trim()).forEach(line => {
+    prompt += '- ' + stripBullet(line.trim()) + '\n';
+  });
+  // BUG-02/ENH-02: Same fix for success checks
+  prompt += '\n## SUCCESS CHECKS (Agent must verify ALL before reporting COMPLETE)\n';
+  state.successChecks.split('\n').filter(l => l.trim()).forEach(line => {
+    prompt += '- ' + stripBullet(line.trim()) + '\n';
+  });
+  prompt += '```\n\n---\n\n';
+
+  prompt += '## 3. AGENT SPEC (Config-Ready)\n\n';
+  prompt += '```yaml\n';
+  // BUG-06: Use yesc() for YAML values
+  prompt += 'name: "' + yesc(state.scenarioName) + '"\n';
+  prompt += 'slug: "' + scenarioSlug + '"\n';
+  prompt += 'environment: "' + yesc(env) + '"\n';
+  prompt += 'autonomy_mode: "' + state.autonomyMode + '"\n';
+  prompt += 'risk_level: "' + state.riskLevel + '"\n';
+  prompt += 'permissions:\n';
+  allTools.forEach(t => {
+    const perm = t.toLowerCase().includes('write') || t.toLowerCase().includes('execute') || t.toLowerCase().includes('shell') ? 'write' : 'read';
+    prompt += '  - tool: "' + yesc(t) + '"\n    scope: ' + perm + '\n';
+  });
+  if (needsHB) {
+    prompt += 'state_store:\n';
+    prompt += '  type: "' + yesc(hbStore) + '"\n';
+    prompt += '  path: "./' + scenarioSlug + '/state/checkpoint.json"\n';
+  }
+  if (needsHooks) {
+    prompt += 'hooks:\n';
+    allHooks.forEach(h => {
+      prompt += '  - name: "' + yesc(h) + '"\n';
+      if (h.includes('Ralph')) prompt += '    trigger: "every_5_actions"\n    action: "self_check_loop_detection"\n';
+      else if (h.includes('Budget')) prompt += '    trigger: "token_count > budget_limit"\n    action: "halt_and_log"\n';
+      else if (h.includes('Safety')) prompt += '    trigger: "before_write_action"\n    action: "generate_diff_and_pause_for_hil"\n';
+      else if (h.includes('Escalation')) prompt += '    trigger: "retries > 3 OR ambiguity_score > 8"\n    action: "alert_human_and_wait"\n';
+      else prompt += '    trigger: "custom"\n    action: "custom"\n';
+    });
+  }
+  prompt += '```\n\n---\n\n';
+
+  prompt += '## 4. WORKFLOW SPEC — The Anvil Design\n\n';
+
+  prompt += '### 4.1 Project Structure\n\n';
+  prompt += 'Create the following directory tree and files:\n\n';
+  prompt += '```bash\n';
+  prompt += 'mkdir -p ' + scenarioSlug + '/{state,logs,hooks,output}\n\n';
+  // BUG-06: Use yesc() inside heredoc JSON
+  prompt += '# State schema\ncat > ' + scenarioSlug + '/state/checkpoint.json << \'STATEEOF\'\n';
+  prompt += '{\n';
+  prompt += '  "agent": "' + yesc(state.scenarioName) + '",\n';
+  prompt += '  "version": "1.0.0",\n';
+  prompt += '  "status": "INIT",\n';
+  prompt += '  "current_step": 0,\n';
+  prompt += '  "total_steps": 0,\n';
+  prompt += '  "last_action": null,\n';
+  prompt += '  "last_evidence": null,\n';
+  prompt += '  "error_count": 0,\n';
+  prompt += '  "retries": 0,\n';
+  prompt += '  "created_at": "",\n';
+  prompt += '  "updated_at": "",\n';
+  prompt += '  "checkpoints": [],\n';
+  prompt += '  "hard_stop_triggered": false,\n';
+  prompt += '  "success_checks_passed": []\n';
+  prompt += '}\nSTATEEOF\n\n';
+
+  prompt += '# Agent system prompt\ncat > ' + scenarioSlug + '/AGENT-PROMPT.md << \'PROMPTEOF\'\n';
+  prompt += '[Paste the Deterministic Prompt Pack from Section 2 above]\n';
+  prompt += 'PROMPTEOF\n\n';
+
+  if (needsHooks) {
+    prompt += '# Hook definitions\n';
+    allHooks.forEach(h => {
+      const hookSlug = h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+      prompt += 'cat > ' + scenarioSlug + '/hooks/' + hookSlug + '.md << \'HOOKEOF\'\n';
+      prompt += '# Hook: ' + h + '\n';
+      if (h.includes('Ralph')) {
+        prompt += '## Trigger: Every 5 actions\n';
+        prompt += '## Logic:\n';
+        prompt += '1. Compare current_step to last 5 checkpoints\n';
+        prompt += '2. IF same action repeated 3+ times → FLAG: Possible infinite loop\n';
+        prompt += '3. IF flagged → PAUSE execution, LOG to error log, ALERT human\n';
+      } else if (h.includes('Budget')) {
+        prompt += '## Trigger: After every action\n';
+        prompt += '## Logic:\n';
+        prompt += '1. Check cumulative token/cost usage\n';
+        prompt += '2. IF usage > budget_limit → HARD STOP\n';
+        prompt += '3. LOG final state to checkpoint\n';
+      } else if (h.includes('Safety')) {
+        prompt += '## Trigger: Before any write/mutate action\n';
+        prompt += '## Logic:\n';
+        prompt += '1. Generate a DIFF of proposed changes\n';
+        prompt += '2. Present DIFF to human for review\n';
+        prompt += '3. WAIT for "APPROVED" or "REJECTED" signal\n';
+        prompt += '4. IF rejected → SKIP action, LOG reason, CONTINUE\n';
+      } else if (h.includes('Escalation')) {
+        prompt += '## Trigger: retries > 3 OR ambiguity_score > 8\n';
+        prompt += '## Logic:\n';
+        prompt += '1. STOP execution\n';
+        prompt += '2. LOG current state to ERR_LOG\n';
+        prompt += '3. TRIGGER notification (ping human)\n';
+        prompt += '4. WAIT for HIL Resume signal before continuing\n';
+      } else {
+        prompt += '## Trigger: Custom\n## Logic: Define your custom hook behavior here.\n';
+      }
+      prompt += 'HOOKEOF\n\n';
+    });
+  }
+
+  prompt += '# Initialize log\ntouch ' + scenarioSlug + '/logs/execution.log\n';
+  prompt += 'touch ' + scenarioSlug + '/logs/error.log\n';
+  prompt += '```\n\n';
+
+  if (needsHB) {
+    prompt += '### 4.2 Heartbeat Routine\n\n';
+    prompt += '```\n';
+    prompt += 'HEARTBEAT TICK SEQUENCE:\n\n';
+    prompt += '1. [CHECK STATE]   → Read checkpoint.json, verify status != HALTED\n';
+    prompt += '2. [ANALYZE DELTA] → Compare current_step to total_steps, check for errors\n';
+    prompt += '3. [EXECUTE]       → Run next action using THOUGHT/ACTION/OBSERVATION/EVIDENCE chain\n';
+    prompt += '4. [UPDATE]        → Write new checkpoint with timestamp and evidence\n';
+    prompt += '5. [HOOK CHECK]    → Run all active hooks (Ralph-Wiggams, Budget, Safety)\n';
+    prompt += '6. [LOOP or EXIT]  → If steps remain and no hard stop → GOTO 1. Else → finalize.\n\n';
+    prompt += 'IDEMPOTENCY RULE: Every action must produce the same result if the heartbeat\n';
+    prompt += 'triggers twice for the same state. Use checkpoint.last_action to skip already-completed work.\n';
+    prompt += '```\n\n';
+  }
+
+  prompt += '### 4.' + (needsHB ? '3' : '2') + ' Rollback Strategy\n\n';
+  prompt += '```\n';
+  prompt += 'IF any success check fails after execution:\n';
+  prompt += '  1. LOG failure details to error.log with timestamp and evidence\n';
+  prompt += '  2. SET state.status = "ROLLBACK"\n';
+  prompt += '  3. REVERT outputs to last known good checkpoint\n';
+  prompt += '  4. INCREMENT state.retries\n';
+  prompt += '  5. IF retries > 3 → TRIGGER Escalation Hook → HALT\n';
+  prompt += '  6. ELSE → Resume from last good checkpoint\n';
+  prompt += '```\n\n';
+
+  // BUG-19/ENH-08: Include original prompt as reference section
+  if (state.originalPrompt) {
+    prompt += '---\n\n';
+    prompt += '## 5. ORIGINAL PROMPT (Reference)\n\n';
+    prompt += 'The following is the original prompt that was analyzed by The Agency. It is included\n';
+    prompt += 'as reference to preserve context, examples, and nuances not captured by gate extraction.\n\n';
+    prompt += '```\n' + state.originalPrompt + '\n```\n\n';
+  }
+
+  prompt += '---\n*Generated by FLOYD Agency v2.1 — The Agency never breaks.*\n';
+
+  showSection('section-output');
+  const outputEl = $('output-content');
+  outputEl.textContent = prompt;
+
+  // ENH-12: Auto-copy to clipboard after generation
+  setTimeout(copyToClipboard, 150);
+}
+
+// -- Copy to Clipboard --
+function copyToClipboard() {
+  const text = $('output-content').textContent;
+  const btn = $('btn-copy');
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => flashCopied(btn)).catch(() => fallbackCopy(text, btn));
+  } else {
+    fallbackCopy(text, btn);
+  }
+}
+
+function fallbackCopy(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    flashCopied(btn);
+  } catch (e) {
+    // BUG-13: Use toast instead of blocking alert
+    const toast = btn.querySelector('.copied-toast');
+    if (toast) {
+      toast.textContent = 'Copy failed — select manually';
+      flashCopied(btn);
+      setTimeout(() => { toast.textContent = 'Copied!'; }, 2500);
+    }
+  }
+  document.body.removeChild(ta);
+}
+
+function flashCopied(btn) {
+  btn.classList.add('show-toast');
+  setTimeout(() => btn.classList.remove('show-toast'), 2000);
+}
+
+// -- Reset --
+function resetAll() {
+  state = { ...INITIAL_STATE, tools: [], hooks: [] };
+  currentStepIndex = 0;
+  skipAllIntake = false;
+  analysisResults = [];
+  satisfiedGates = [];
+  visibleSteps = computeVisibleSteps();
+  document.querySelectorAll('.form-input, .form-textarea').forEach(el => el.value = '');
+  document.querySelectorAll('.form-select').forEach(el => el.selectedIndex = 0);
+  document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => {
+    el.checked = false;
+    const card = el.closest('.radio-card, .checkbox-card');
+    if (card) card.classList.remove('selected');
+  });
+  clearErrors();
+  document.getElementById('analysis-result').classList.remove('active');
+  document.getElementById('gate-analysis-tbody').innerHTML = '';
+  document.getElementById('analysis-summary').textContent = '';
+  showSection('section-hero');
+}
+
+// -- Template Selector Functions --
+function showTemplateSelector() {
+  showSection('section-template-selector');
+}
+
+function showPastePrompt() {
+  showSection('section-paste-prompt');
+}
+
+function loadTemplate() {
+  const select = document.getElementById('f-templateSelect');
+  if (!select.value) return;
+
+  const templateId = select.value;
+
+  // 1. Check built-in templates first
+  const builtIn = BUILT_IN_TEMPLATES.find(t => t.id === templateId);
+  if (builtIn) {
+    document.getElementById('f-pastedPrompt').value = builtIn.content;
+    showPastePrompt();
+    return;
+  }
+
+  // 2. Fall back to user-stored templates in localStorage
+  const stored = getStoredTemplates();
+  const template = stored.find(t => t.id === templateId);
+  if (template) {
+    document.getElementById('f-pastedPrompt').value = template.content;
+    showPastePrompt();
+    return;
+  }
+  // BUG-12: Removed dead legacy template code
+}
+
+// -- Prompt Loader Functions --
+function openPromptLoader() {
+  document.getElementById('modal-prompt-loader').classList.add('active');
+}
+
+function closePromptLoader() {
+  document.getElementById('modal-prompt-loader').classList.remove('active');
+}
+
+function getStoredTemplates() {
+  try {
+    return JSON.parse(localStorage.getItem('floyd-agency-templates')) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function savePromptLoader() {
+  const name = document.getElementById('f-loaderName').value.trim();
+  const id = document.getElementById('f-loaderId').value.trim();
+  const desc = document.getElementById('f-loaderDesc').value.trim();
+  const content = document.getElementById('f-loaderContent').value.trim();
+  // BUG-13: Use inline error instead of alert()
+  const errEl = $('err-promptLoader');
+  errEl.textContent = '';
+  errEl.classList.remove('visible');
+
+  if (!name || !id || !desc || !content) {
+    errEl.textContent = 'All fields are required.';
+    errEl.classList.add('visible');
+    return;
+  }
+
+  if (!/^[a-z0-9-]+$/.test(id)) {
+    errEl.textContent = 'Template ID must contain only lowercase letters, numbers, and hyphens.';
+    errEl.classList.add('visible');
+    return;
+  }
+
+  const templates = getStoredTemplates();
+  if (templates.find(t => t.id === id)) {
+    errEl.textContent = 'Template ID already exists. Choose a different ID.';
+    errEl.classList.add('visible');
+    return;
+  }
+
+  templates.push({ id, name, description: desc, content });
+  localStorage.setItem('floyd-agency-templates', JSON.stringify(templates));
+
+  const opt = document.createElement('option');
+  opt.value = id;
+  opt.textContent = name + ' — ' + desc;
+  document.getElementById('f-templateSelect').appendChild(opt);
+
+  document.getElementById('f-loaderName').value = '';
+  document.getElementById('f-loaderId').value = '';
+  document.getElementById('f-loaderDesc').value = '';
+  document.getElementById('f-loaderContent').value = '';
+
+  document.getElementById('loader-success').classList.add('active');
+  setTimeout(() => document.getElementById('loader-success').classList.remove('active'), 3000);
+}
+
+// -- ENH-07: Download output as .md file --
+function downloadOutput() {
+  const text = $('output-content').textContent;
+  const filename = (state.scenarioName || 'floyd-agency').replace(/[^a-z0-9]/gi, '-').replace(/-+$/, '') + '.md';
+  const blob = new Blob([text], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+
+// -- ENH-11: Delete saved template from localStorage --
+function deleteSelectedTemplate() {
+  const id = $('f-templateSelect').value;
+  if (!id) return;
+  // Only allow deleting user templates, not built-in
+  if (BUILT_IN_TEMPLATES.find(t => t.id === id)) return;
+  const templates = getStoredTemplates().filter(t => t.id !== id);
+  localStorage.setItem('floyd-agency-templates', JSON.stringify(templates));
+  const opt = $('f-templateSelect').querySelector('option[value="' + id + '"]');
+  if (opt) opt.remove();
+  $('f-templateSelect').selectedIndex = 0;
+  // Clear preview
+  const preview = $('template-preview');
+  if (preview) { preview.textContent = ''; preview.classList.remove('active'); }
+}
+
+// -- LATENT-02: Save generated output as a reusable template --
+function saveOutputAsTemplate() {
+  const slug = (state.scenarioName || 'generated').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+  $('f-loaderName').value = state.scenarioName + ' (Generated)';
+  $('f-loaderId').value = slug + '-' + Date.now();
+  $('f-loaderDesc').value = 'Generated from FLOYD Agency wizard';
+  $('f-loaderContent').value = $('output-content').textContent;
+  openPromptLoader();
+}
+
+// -- Event Listeners --
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.radio-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const radio = card.querySelector('input[type="radio"]');
+      radio.checked = true;
+      card.closest('.radio-group').querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    });
+  });
+
+  document.querySelectorAll('.checkbox-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      const cb = card.querySelector('input[type="checkbox"]');
+      cb.checked = !cb.checked;
+      card.classList.toggle('selected', cb.checked);
+    });
+    card.querySelector('input[type="checkbox"]').addEventListener('change', (e) => {
+      card.classList.toggle('selected', e.target.checked);
+    });
+  });
+
+  $('f-environment').addEventListener('change', (e) => {
+    $('env-custom-group').style.display = e.target.value === 'Custom' ? 'block' : 'none';
+  });
+
+  $('f-heartbeatStore').addEventListener('change', (e) => {
+    $('hb-custom-group').style.display = e.target.value === 'Custom' ? 'block' : 'none';
+  });
+
+  // -- ENH-10: Keyboard Enter to advance wizard --
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.target.matches('textarea') && document.querySelector('#section-wizard.active')) {
+      e.preventDefault();
+      wizardNext();
+    }
+  });
+
+  // -- ENH-17/LATENT-01: Drag-and-drop file support for paste area --
+  const pasteCard = document.querySelector('#section-paste-prompt .wizard-card');
+  if (pasteCard) {
+    pasteCard.addEventListener('dragover', e => {
+      e.preventDefault();
+      pasteCard.classList.add('paste-drop-active');
+    });
+    pasteCard.addEventListener('dragleave', () => {
+      pasteCard.classList.remove('paste-drop-active');
+    });
+    pasteCard.addEventListener('drop', e => {
+      e.preventDefault();
+      pasteCard.classList.remove('paste-drop-active');
+      const file = e.dataTransfer.files[0];
+      if (file && (file.name.endsWith('.md') || file.name.endsWith('.txt') || file.type.startsWith('text/'))) {
+        const reader = new FileReader();
+        reader.onload = ev => { $('f-pastedPrompt').value = ev.target.result; };
+        reader.readAsText(file);
+      }
+    });
+  }
+
+  // -- Populate dropdown from BUILT_IN_TEMPLATES + localStorage --
+  const select = document.getElementById('f-templateSelect');
+
+  // Insert an optgroup for built-in templates
+  const builtinGroup = document.createElement('optgroup');
+  builtinGroup.label = 'Solo Developer Business';
+  BUILT_IN_TEMPLATES.slice(0, 10).forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.id;
+    opt.textContent = t.name + ' — ' + t.description;
+    builtinGroup.appendChild(opt);
+  });
+  select.appendChild(builtinGroup);
+
+  const trendingGroup = document.createElement('optgroup');
+  trendingGroup.label = 'Trending Agentic Workflows';
+  BUILT_IN_TEMPLATES.slice(10, 20).forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.id;
+    opt.textContent = t.name + ' — ' + t.description;
+    trendingGroup.appendChild(opt);
+  });
+  select.appendChild(trendingGroup);
+
+  // Append user-stored templates (no optgroup — they appear at bottom)
+  const storedTemplates = getStoredTemplates();
+  if (storedTemplates.length > 0) {
+    const userGroup = document.createElement('optgroup');
+    userGroup.label = 'My Saved Templates';
+    storedTemplates.forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t.id;
+      opt.textContent = t.name + ' — ' + t.description;
+      userGroup.appendChild(opt);
+    });
+    select.appendChild(userGroup);
+  }
+
+  // -- ENH-15: Template preview on dropdown change --
+  select.addEventListener('change', e => {
+    const preview = $('template-preview');
+    if (!preview) return;
+    const tid = e.target.value;
+    const tmpl = BUILT_IN_TEMPLATES.find(t => t.id === tid) || getStoredTemplates().find(t => t.id === tid);
+    if (tmpl) {
+      preview.textContent = tmpl.content.substring(0, 400) + (tmpl.content.length > 400 ? '\n...' : '');
+      preview.classList.add('active');
+    } else {
+      preview.textContent = '';
+      preview.classList.remove('active');
+    }
+    // Show/hide delete button (only for user templates)
+    const delBtn = $('btn-delete-template');
+    if (delBtn) {
+      const isUserTemplate = tid && !BUILT_IN_TEMPLATES.find(t => t.id === tid) && getStoredTemplates().find(t => t.id === tid);
+      delBtn.style.display = isUserTemplate ? 'inline-flex' : 'none';
+    }
+  });
+  // Initially hide delete button
+  const delBtn = $('btn-delete-template');
+  if (delBtn) delBtn.style.display = 'none';
+});
+</script>
+
+</body>
+</html>
