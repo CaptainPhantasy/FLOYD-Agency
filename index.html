@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLOYD — The Agency | Semantic Orchestrator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FLOYD AGENCY — ENTERPRISE DARK THEME (Minified Core)
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0a0e17; --surface: #131a2b; --surface-hover: #1a2340; --primary: #3b82f6; --primary-glow: rgba(59, 130, 246, 0.25); --success: #10b981; --error: #ef4444; --text-primary: #e2e8f0; --text-secondary: #94a3b8; --text-muted: #64748b; --border: #1e293b; --border-focus: #3b82f6; --radius: 8px; --radius-lg: 12px; --radius-sm: 6px; --font: 'Inter', sans-serif; --mono: 'JetBrains Mono', monospace; --transition: 0.25s ease; }
+body { font-family: var(--font); background: var(--bg); color: var(--text-primary); line-height: 1.6; min-height: 100vh; }
+.container { max-width: 840px; margin: 0 auto; padding: 24px 20px 64px; }
+/* Hero */
+.hero { text-align: center; padding: 48px 0; }
+.hero h1 { font-size: 2.5rem; margin-bottom: 8px; }
+.hero h1 .accent { color: var(--primary); }
+.btn { display: inline-flex; gap: 8px; padding: 12px 28px; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 600; color: #fff; background: var(--border); transition: all 0.2s; }
+.btn-primary { background: linear-gradient(135deg, var(--primary), #2563eb); }
+.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+.btn-success { background: linear-gradient(135deg, var(--success), #059669); }
+/* Wizard */
+.wizard-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px 36px; }
+.step-panel, .section { display: none; }
+.step-panel.active, .section.active { display: block; }
+.step-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
+.step-desc { color: var(--text-secondary); margin-bottom: 24px; font-size: 0.88rem; }
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px; }
+.form-input, .form-textarea, .form-select { width: 100%; background: var(--bg); color: var(--text-primary); border: 1px solid var(--border); padding: 10px; border-radius: var(--radius-sm); font-family: inherit; }
+.form-textarea { min-height: 120px; }
+/* Tables & Outputs */
+.gate-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 16px; }
+.gate-table th, .gate-table td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.gate-tag { padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
+.gate-tag.complete { background: rgba(16,185,129,0.15); color: var(--success); }
+.gate-tag.missing { background: rgba(239,68,68,0.15); color: var(--error); }
+.output-panel { background: var(--bg); padding: 20px; font-family: var(--mono); font-size: 0.82rem; white-space: pre-wrap; border: 1px solid var(--border); border-radius: var(--radius); max-height: 500px; overflow-y: auto; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div id="section-hero" class="section active">
+    <div class="hero">
+      <h1><span class="accent">Semantic</span> Orchestrator</h1>
+      <p class="step-desc">Paste an unstructured prompt. The Semantic Engine will analyze intent, bypass brittle formatting rules, and extract agent configuration data automatically.</p>
+      <button class="btn btn-primary" onclick="showPastePrompt()">Initialize Engine</button>
+    </div>
+  </div>
+
+  <div id="section-paste-prompt" class="section">
+    <div class="wizard-card">
+      <div class="step-title">Raw Intelligence Input</div>
+      <p class="step-desc">Paste your MetaPrompt, Architecture Doc, or unstructured text.</p>
+      <textarea id="f-pastedPrompt" class="form-textarea" style="font-family:var(--mono); min-height:250px;" placeholder="Paste raw text here..."></textarea>
+      <div style="margin-top:20px; display:flex; gap:10px;">
+        <button class="btn btn-primary" onclick="App.analyzePrompt()">Run Semantic Analysis</button>
+        <button class="btn btn-secondary" onclick="App.reset()">Cancel</button>
+      </div>
+
+      <div id="analysis-result" style="display:none; margin-top:24px;">
+        <div class="step-title">Heuristic Extraction Results</div>
+        <table class="gate-table" id="gate-analysis-tbody"></table>
+        <p id="analysis-summary" style="margin-top:16px; color:var(--text-secondary); font-size:0.85rem;"></p>
+        <button class="btn btn-success" style="margin-top:16px;" onclick="App.proceedToOutput()">Compile Final Output</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="section-output" class="section">
+    <div class="wizard-card">
+      <div class="step-title">Compiled Output Manifest</div>
+      <p class="step-desc">Strict Flattened Manifest derived from heuristic extraction.</p>
+      <div id="output-content" class="output-panel"></div>
+      <button class="btn btn-secondary" style="margin-top:20px;" onclick="App.reset()">Start Over</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * THE SEMANTIC HEURISTIC ENGINE
+ * Replaces Regex with paragraph-level chunking and keyword cluster scoring.
+ */
+class SemanticEngine {
+  constructor(text) {
+    this.rawText = text;
+    // Chunk by empty lines, markdown headers, or Roman Numerals
+    this.blocks = text.split(/(?:\n\s*\n|^#{1,4}\s|^[IVX]+\.\s)/mi)
+                      .map(b => b.trim())
+                      .filter(b => b.length > 10);
+  }
+
+  // Scores a block of text against a cluster of keywords
+  scoreBlock(block, keywords) {
+    const lowerBlock = block.toLowerCase();
+    let score = 0;
+    keywords.forEach(kw => {
+      if (lowerBlock.includes(kw.toLowerCase())) score++;
+    });
+    return score;
+  }
+
+  // Find the block that best matches the intent
+  extractByIntent(intentName, keywords, limitChars = 200) {
+    let bestBlock = '';
+    let maxScore = 0;
+
+    this.blocks.forEach(block => {
+      const score = this.scoreBlock(block, keywords);
+      if (score > maxScore) {
+        maxScore = score;
+        bestBlock = block;
+      }
+    });
+
+    if (maxScore > 0) {
+      // Clean up the block: remove heading prefixes if they got caught
+      let cleaned = bestBlock.replace(/^[:\-\s]+/, '').trim();
+      if (cleaned.length > limitChars) {
+         cleaned = cleaned.substring(0, limitChars) + '...';
+      }
+      return { found: true, value: cleaned };
+    }
+    return { found: false, value: '' };
+  }
+
+  extractTools() {
+    const knownTools = ["Read Files", "Write Files", "Execute Shell", "Git Operations", "HTTP Requests", "Database Access", "Docker", "Snyk", "ESLint", "Pytest"];
+    let detected = new Set();
+
+    // Scan entire text for tool footprints
+    const lowerText = this.rawText.toLowerCase();
+    knownTools.forEach(tool => {
+      if (lowerText.includes(tool.toLowerCase())) {
+        detected.add(tool);
+      }
+    });
+
+    if (detected.size > 0) return { found: true, value: Array.from(detected).join(', ') };
+    return { found: false, value: '' };
+  }
+
+  extractName() {
+    // Look for the first line that looks like a title, ignoring the greedy \n bug
+    const firstFewLines = this.rawText.split('\n').slice(0, 5);
+    for (let line of firstFewLines) {
+      const match = line.match(/(?:name|codename|title|agent)\s*[:\-]?\s*([a-zA-Z0-9_\-\s]+)/i);
+      if (match && match[1].trim().length > 3) return { found: true, value: match[1].trim() };
+    }
+    return { found: false, value: '' };
+  }
+
+  extractRiskAutonomy() {
+    const lower = this.rawText.toLowerCase();
+    let risk = "Low", autonomy = "A (Human in Loop)";
+
+    // Heuristics for High Risk / Autonomy
+    if (this.scoreBlock(lower, ["production", "autonomous", "pipeline", "deploy", "without permission"]) > 2) {
+      risk = "High";
+      autonomy = "C (Fully Autonomous)";
+    }
+    return { risk: { found: true, value: risk }, autonomy: { found: true, value: autonomy } };
+  }
+
+  runAll() {
+    const riskAuto = this.extractRiskAutonomy();
+
+    return [
+      { gate: "Scenario Name", ...this.extractName() },
+      { gate: "Objective", ...this.extractByIntent("Objective", ["objective", "goal", "vision", "purpose", "mission", "aims to", "automate"], 250) },
+      { gate: "Autonomy Mode", ...riskAuto.autonomy },
+      { gate: "Risk Level", ...riskAuto.risk },
+      { gate: "Tools", ...this.extractTools() },
+      { gate: "Hard Stops", ...this.extractByIntent("Constraints", ["must not", "never", "halt", "forbidden", "prohibited", "stop"], 150) },
+      { gate: "Success Checks", ...this.extractByIntent("Verification", ["verify", "pass", "success", "100%", "coverage", "validate", "ensure"], 150) },
+      { gate: "State Store", ...this.extractByIntent("State", ["postgres", "redis", "database", "store", "state", "memory"], 100) }
+    ];
+  }
+}
+
+/**
+ * APPLICATION LOGIC CONTROLLER
+ */
+const App = {
+  extractedData: [],
+
+  analyzePrompt() {
+    const text = document.getElementById('f-pastedPrompt').value.trim();
+    if (!text) return alert("Please paste a prompt.");
+
+    const engine = new SemanticEngine(text);
+    this.extractedData = engine.runAll();
+
+    this.renderTable();
+    document.getElementById('analysis-result').style.display = 'block';
+  },
+
+  renderTable() {
+    const tbody = document.getElementById('gate-analysis-tbody');
+    let foundCount = 0;
+
+    tbody.innerHTML = this.extractedData.map(r => {
+      if (r.found) foundCount++;
+      const tag = r.found ? '<span class="gate-tag complete">FOUND</span>' : '<span class="gate-tag missing">MISSING</span>';
+      const val = r.value ? r.value : '—';
+      return `<tr><td style="width:150px; font-weight:600; color:var(--text-secondary);">${r.gate}</td><td style="width:80px;">${tag}</td><td>${val}</td></tr>`;
+    }).join('');
+
+    document.getElementById('analysis-summary').innerText = `Semantic Engine successfully mapped ${foundCount} of ${this.extractedData.length} conceptual gates.`;
+  },
+
+  proceedToOutput() {
+    document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+    document.getElementById('section-output').style.display = 'block';
+
+    let out = "## STRICT FLATTENED MANIFEST\n\n";
+    this.extractedData.forEach(r => {
+      out += `**${r.gate}:** ${r.value || 'Not Discovered'}\n`;
+    });
+
+    document.getElementById('output-content').innerText = out;
+  },
+
+  reset() {
+    document.getElementById('f-pastedPrompt').value = '';
+    document.getElementById('analysis-result').style.display = 'none';
+    document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+    document.getElementById('section-hero').style.display = 'block';
+  }
+};
+
+function showPastePrompt() {
+  document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+  document.getElementById('section-paste-prompt').style.display = 'block';
+}
+</script>
+</body>
+</html>
